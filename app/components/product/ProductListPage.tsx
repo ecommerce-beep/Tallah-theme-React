@@ -608,7 +608,7 @@ export function ProductListPage({
   return (
     <div
       key={listKey}
-      className="AR-index container mb-10 px-2.5"
+      className="AR-index tallah-list-container container mb-10 px-2.5"
       data-source={isReorder ? 'reorder' : undefined}
     >
       {theme?.settings?.product_index_show_breadcrumbs !== false && <Breadcrumb page={page} />}

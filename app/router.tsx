@@ -11,7 +11,6 @@ import { routeTree } from './routeTree.gen';
 import {
   ArCustomTestimonials,
   ArHero2,
-  ArHeroSection,
   ArOurProducts,
   ArProductsBanner,
   ArPromoBanner,
@@ -28,6 +27,7 @@ import {
   SliderProductsWithHeader,
   EnhancedSquareBanners,
 } from './components/home';
+import { ArHeroSectionSsr } from './components/home/ArHeroSectionSsr';
 import { Blog } from './components/home/Blog';
 import {
   FeaturedProductsSpecialOffer,
@@ -86,7 +86,8 @@ registerHomeComponents({
   'AR-special-banner': ArSpecialBanner,
   'Ar-Promo-banner': ArPromoBanner,
   'AR-Products-banner': ArProductsBanner,
-  'AR-Hero-section': ArHeroSection,
+  // PROTOTYPE (local experiment): the server-rendered slider. To go back, bind `ArHeroSection` here again.
+  'AR-Hero-section': ArHeroSectionSsr,
   'AR-Custom-testimonials': ArCustomTestimonials,
   AR_our_products: ArOurProducts,
 });

@@ -26,6 +26,10 @@ vi.mock('@salla.sa/twilight-theme-engine/tanstack', () => ({
   },
   ThemeHeadContent: () => null,
 }));
+const headerMenuQuery = vi.hoisted(() => ({ queryKey: ['menus', 'header'] }));
+vi.mock('@salla.sa/twilight-theme-engine/api/menu', () => ({
+  menu: { queries: { header: () => headerMenuQuery } },
+}));
 vi.mock('virtual:twilight/theme-translations', () => ({ default: {} }));
 vi.mock('virtual:twilight/schema', () => ({ default: {} }));
 vi.mock('../../app/components/layout/ThemeLayout', () => ({ ThemeLayout: () => null }));
@@ -45,5 +49,28 @@ describe('root head', () => {
       [HOME_ROUTE_ID]: '.home{color:red}',
       [PRODUCT_ROUTE_ID]: '.pdp{color:blue}',
     });
+  });
+});
+
+describe('root loader', () => {
+  type Loader = (args: { context: { queryClient: unknown } }) => Promise<unknown>;
+  const loaderOf = async () => {
+    const { Route } = await import('../../app/routes/__root');
+    return (Route as unknown as { loader: Loader }).loader;
+  };
+
+  it('puts the header menu in the query cache, so the server renders its links', async () => {
+    const ensureQueryData = vi.fn().mockResolvedValue([]);
+    await (await loaderOf())({ context: { queryClient: { ensureQueryData } } });
+
+    expect(ensureQueryData).toHaveBeenCalledWith(headerMenuQuery);
+  });
+
+  it('does not fail the page when the menu cannot be read', async () => {
+    const ensureQueryData = vi.fn().mockRejectedValue(new Error('menus down'));
+
+    await expect(
+      (await loaderOf())({ context: { queryClient: { ensureQueryData } } })
+    ).resolves.toBeNull();
   });
 });

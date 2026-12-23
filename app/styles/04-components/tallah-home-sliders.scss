@@ -45,6 +45,9 @@
     transform: translateX(-50%);
     z-index: 6;
     pointer-events: none;
+    /* Swiper's own pagination rules, which `salla-slider` brings with it; `ArHeroSectionSsr` (prototype) does not load it. */
+    text-align: center;
+    transition: opacity 0.3s;
 
     .swiper-pagination-bullet {
       /* Swiper's own 4px side margin stays: with the 0.5rem gap it leaves 178px bullets in the 25% bar. */

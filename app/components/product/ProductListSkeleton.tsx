@@ -24,7 +24,7 @@ import { FiltersSkeleton, Pulse, ProductsListSkeleton } from '@salla.sa/twilight
  */
 export function ProductListSkeleton({ hideFilters = false }: { hideFilters?: boolean }) {
   return (
-    <div className="container px-2.5 mb-10">
+    <div className="tallah-list-container container px-2.5 mb-10">
       <nav className="breadcrumbs w-full py-5" aria-hidden="true">
         <ol className="s-breadcrumb-wrapper">
           <Pulse className="h-4 w-64" />
@@ -39,7 +39,7 @@ export function ProductListSkeleton({ hideFilters = false }: { hideFilters?: boo
 
       <div className={hideFilters ? '' : 'md:grid md:grid-cols-[288px_1fr] gap-8'}>
         {!hideFilters && <FiltersSkeleton className="hidden md:block" />}
-        <ProductsListSkeleton count={hideFilters ? 10 : 12} columns={hideFilters ? 5 : 3} />
+        <ProductsListSkeleton count={hideFilters ? 10 : 12} columns={hideFilters ? 4 : 3} />
       </div>
     </div>
   );

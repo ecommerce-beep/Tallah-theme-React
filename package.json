@@ -25,7 +25,8 @@
     "@uidotdev/usehooks": "^2.4.1",
     "fslightbox": "^3.8.0",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "swiper": "12.2.0"
   },
   "devDependencies": {
     "@salla.sa/twilight-tailwind-theme": "^3.0.2",

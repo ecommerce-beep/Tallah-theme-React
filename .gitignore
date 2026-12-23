@@ -15,3 +15,6 @@ app/routeTree.gen.ts
 twilight.preview.json
 twilight-preview-assets/
 .vercel/
+
+# Local Lighthouse reports and A/B build copies.
+.performance-audit/

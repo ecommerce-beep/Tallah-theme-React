@@ -96,13 +96,37 @@
 }
 
 /*
-  Filter-less lists (offers, etc.) — no sidebar, so the grid takes the full
-  row: 5 columns on desktop. Tablet/mobile fall through to the base grid
-  (`home-blocks.scss`).
+  Listing width, as the Twig theme's `.container` (`02-generic/common.scss`, see `tallah-footer.scss`): full width with
+  side padding that grows by breakpoint, instead of the starter's 1280px cap with 10px padding. Measured on the
+  original category page: 16px at 375 / 390, 32px at 768, 48px at 1024, 64px from 1280 (1521px wide, grid 1393px at 1536).
 */
+.tallah-list-container.container {
+  @apply max-w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16;
+}
+
+/*
+  Filter-less lists (no sidebar) — the grid takes the full row. Measured on the original category page, whose
+  `.s-products-list-vertical-cards` gap steps 10px / 16px (sm) / 24px (md), and whose columns stay at the phone / tablet
+  two until 1280px, then 4 (4 x 330.2px + 3 x 24px at 1536px). Below 1024px the 1 / 2 column switch above applies.
+*/
+.AR-index .s-products-list-wrapper.s-products-list-vertical-cards.tallah-list-grid:not(.s-products-list-with-filters),
 .s-products-list-wrapper.s-products-list-vertical-cards.s-products-list-cols-5 {
+  gap: 0.625rem;
+
+  @media (min-width: 640px) {
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    gap: 1.5rem;
+  }
+
   @media (min-width: 1024px) {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1280px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

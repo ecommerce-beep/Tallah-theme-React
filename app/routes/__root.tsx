@@ -6,7 +6,9 @@ import {
   getTwilightContext,
   ThemeHeadContent,
   ThemeStylesheet,
+  type RouterInitialContext,
 } from '@salla.sa/twilight-theme-engine/tanstack';
+import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import themeTranslations from 'virtual:twilight/theme-translations';
 import devSchema from 'virtual:twilight/schema';
@@ -27,6 +29,13 @@ const DevSettingsWidget = import.meta.env.DEV
   : null;
 
 export const Route = createTwilightRootRoute()({
+  // The header menu is read by `MegaMenu` through this query. Without a prefetch the server renders an empty menu
+  // and the links only appear after hydration plus a client fetch; with it they are in the HTML. Non-fatal, as the
+  // engine's own prefetches: on failure the menu loads on the client, as before.
+  loader: async ({ context }: { context: RouterInitialContext }) => {
+    await context.queryClient.ensureQueryData(menu.queries.header()).catch(() => undefined);
+    return null;
+  },
   shellComponent: RootComponent,
 });
 

@@ -32,6 +32,13 @@
     height: clamp(19rem, 15.1268rem + 16.5258vw, 30rem);
   }
 
+  /* The engine's square ratio (`.product-card-img--square .s-product-card-vertical .s-product-card-image { padding-bottom:
+     100% }`) would grow the box to a full square whenever the card is wider than the height above (the 444px cards at
+     1024px). The height above is the image's size, as on the original card (a clamped height, no padding hack). */
+  [class*='product-card-img--'] & .s-product-card-image {
+    padding-bottom: 0;
+  }
+
   /* Hover flip between the main and the second image. */
   .product-flip-wrapper {
     display: block;

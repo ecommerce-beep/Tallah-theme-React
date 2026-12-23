@@ -89,6 +89,57 @@ main .s-block.s-block--AR-Hero-section {
   }
 }
 
+/*
+  PROTOTYPE (`ArHeroSectionSsr`): the slides are in the server's HTML and Swiper takes them over. What `salla-slider`'s
+  own rules give a slide is set here for the first paint too: its side padding (`.carousel-slider .swiper-wrapper > div`:
+  5px, 10px from 640px, over the slide's `px-2` / `md:px-4`), its stretch, and the layer `salla-slider .swiper-slide`
+  puts it on.
+*/
+.AR-slider-hero-section .ar-hero-swiper .swiper-slide {
+  flex-shrink: 0;
+  align-items: stretch;
+  padding-inline: 5px;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+
+  @media (min-width: 640px) {
+    padding-inline: 0.625rem;
+  }
+}
+
+/* The loading placeholder sits under the slider (`.swiper` is `z-index: 1`), in the same box. */
+.ar-hero-swiper__placeholder {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  z-index: 0;
+}
+
+/* Until the slider runs the first banner draws the `<img>` its first-paint copy had, with the same rules. */
+.AR-slider-hero-section .ar-hero-swiper .ar-hero-slider__banner--media {
+  background: none;
+}
+
+/* Handing over to the slide's CSS background: it is drawn under the `<img>` first (the dark layer stays the `::after`). */
+.AR-slider-hero-section .ar-hero-swiper .ar-hero-slider__banner--media-under {
+  background: var(--ar-bg-mobile, none) center center / cover no-repeat;
+
+  @media (min-width: 768px) {
+    background: var(--ar-bg-desktop, none) center center / cover no-repeat;
+  }
+}
+
+@media (max-width: 767px) {
+  .ar-hero-swiper .ar-hero-slider__banner--media.ar-hero-slider__banner--scrim::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+  }
+}
+
 .ar-btn {
   @include ar-button(--ar-btn-color, --ar-btn-bg);
 }
