@@ -1,11 +1,11 @@
 {
     "type": "react",
     "name": {
-        "ar": "TALLAH React",
-        "en": "TALLAH React"
+        "ar": "TALLAH",
+        "en": "TALLAH"
     },
     "repository": "https://github.com/ecommerce-beep/Tallah-theme-React",
-    "author_email": "monamohamed500600@gmail.com",
+    "author_email": "business@arabybrand.com",
     "features": [
         "mega-menu",
         "fonts",
