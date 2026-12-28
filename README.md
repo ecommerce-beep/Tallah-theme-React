@@ -42,3 +42,4 @@ store's settings don't pin a release (`theme.twilight.version`).
 Salla builds and publishes your theme on its own infrastructure — push to your
 theme repository and the platform takes it from there. No deploy configuration,
 credentials, or server runtime settings ship with this starter kit.
+
