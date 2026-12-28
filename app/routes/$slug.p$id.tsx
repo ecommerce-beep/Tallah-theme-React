@@ -7,7 +7,6 @@ import { ProductPage } from '../components/product/ProductPage';
 
 export const Route = createFileRoute('/{-$locale}/$slug/p{$id}')({
   loader: ({ params }): Promise<ProductPageProps> => {
-    // Keep the product's own category trail instead of the page the visitor came from.
     try {
       if (typeof window !== 'undefined') {
         window.sessionStorage?.removeItem('breadcrumb-referrer');
@@ -24,6 +23,5 @@ export const Route = createFileRoute('/{-$locale}/$slug/p{$id}')({
 
 function ProductComponent() {
   const data: ProductPageProps = Route.useLoaderData();
-  // Remount for each product so the previous product's state resets.
   return <ProductPage key={data.product.id} {...data} />;
 }

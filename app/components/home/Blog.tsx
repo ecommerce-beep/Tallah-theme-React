@@ -15,22 +15,15 @@ import {
 
 export interface BlogProps {
   data: {
-    /** twilight.json `posts`: the articles the merchant picked, as ids or `{ id, … }`. */
     posts?: unknown[];
-    /** Heading over the cards; the translated "Blog" when the block has none saved. */
     title?: string;
-    /** Smaller text under the heading; hidden when empty. */
     description?: string;
-    /** twilight.json `background_color`: the band's color; light gray when unset. */
     background_color?: string;
     position?: number;
     [key: string]: unknown;
   };
 }
 
-// The image repeats the title's link, so it stays out of the tab order and the
-// accessibility tree. Both link adapters forward these; BaseLinkProps just
-// doesn't declare them.
 const IMAGE_LINK_PROPS = { tabIndex: -1, 'aria-hidden': true } as const;
 
 function ArticleCard({ article }: { article: BlogArticleData }) {
@@ -38,7 +31,6 @@ function ArticleCard({ article }: { article: BlogArticleData }) {
   const author = blogArticleAuthor(article);
   const excerpt = blogArticleExcerpt(article);
   const { created_at: createdAt } = article;
-  // The API sends the date already written out ("31 ديسمبر 2024"); only a real date is formatted.
   const date =
     typeof createdAt === 'string' && Number.isNaN(Date.parse(createdAt))
       ? createdAt
@@ -82,12 +74,6 @@ function ArticleCard({ article }: { article: BlogArticleData }) {
   );
 }
 
-/**
- * `blog` home block: the articles the merchant picked, as cards in the theme's
- * {@link ScrollCarousel}. The block only saves which articles were picked, so
- * each one's image, summary, author and date come from `blog/articles/<id>`.
- * Styling: `04-components/home-blocks.scss`.
- */
 export const Blog = memo(function Blog({ data }: BlogProps) {
   const { t } = useTranslation();
   const picked = (data.posts ?? [])
@@ -98,9 +84,6 @@ export const Blog = memo(function Blog({ data }: BlogProps) {
     queries: picked.map(({ id }) => ({ ...blog.queries.article(id), retry: false })),
   });
 
-  // One slot per pick, in the picked order: a placeholder while its article
-  // loads (so a pick that loads first doesn't jump ahead), then the fetched
-  // article, or what the block saved if it can't be fetched.
   const slots = picked
     .map(({ item, id }, index) => {
       const result = results[index];
@@ -113,13 +96,11 @@ export const Blog = memo(function Blog({ data }: BlogProps) {
 
   if (!slots.length) return null;
 
-  // An empty title hides the heading; a block saved before the field existed has none.
   const title = (data.title ?? t('blocks.home.blog', 'Blog')).trim();
   const description = data.description?.trim();
   const background = data.background_color?.trim();
 
   return (
-    // The band is on the block's own wrapper: the engine's section takes a class, not a style.
     <div className="s-blog" style={background ? { backgroundColor: background } : undefined}>
       {(title || description) && (
         <div className="container s-blog__head">

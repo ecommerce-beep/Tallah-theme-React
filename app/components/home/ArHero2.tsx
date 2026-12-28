@@ -22,7 +22,6 @@ export interface ArHero2Data {
   button_bg?: string;
   transparent_button?: boolean;
   url?: unknown;
-  /** Declared in twilight.json, but the Twig block never reads it: the button always sits at the bottom. */
   button_bottom?: boolean;
   position?: number;
   [key: string]: unknown;
@@ -33,12 +32,6 @@ const ALIGNMENT: Record<string, string> = {
   end: 'text-end items-end',
 };
 
-/**
- * `home.AR-Hero-2` — TALLAH's full-height banner: a desktop and a mobile background, a
- * title and subtext, and one button at the bottom. Port of `AR-Hero-2.twig`; the colors
- * and backgrounds the Twig wrote into a per-block `<style>` are CSS variables on the
- * section here (`styles/04-components/tallah-home.scss`).
- */
 export const ArHero2 = memo(function ArHero2({ data }: { data: ArHero2Data }) {
   const { locale } = useTranslation();
   const title = localizedSetting(data.block_title, locale).trim();
@@ -55,7 +48,6 @@ export const ArHero2 = memo(function ArHero2({ data }: { data: ArHero2Data }) {
 
   const style = {
     '--ar-hero-desktop-bg': cssUrl(imageSetting(data.desktop_bg, locale)),
-    // no phone image: the desktop one, rather than a blank banner (as in AR-Hero-section)
     '--ar-hero-mobile-bg': cssUrl(imageSetting(data.mobile_bg, locale) || imageSetting(data.desktop_bg, locale)),
     '--ar-hero-title-color': colorVar(data.blocktitle_color),
     '--ar-hero-subtext-color': colorVar(data.subtext_color),
@@ -63,7 +55,6 @@ export const ArHero2 = memo(function ArHero2({ data }: { data: ArHero2Data }) {
     '--ar-hero-btn-bg': colorVar(data.button_bg),
   } as CSSProperties;
 
-  // Without a button the whole banner is the link.
   const bannerLabel = plainText(title || subtext);
 
   return (

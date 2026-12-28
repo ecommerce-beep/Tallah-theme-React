@@ -1,6 +1,4 @@
-/*
-  Block Title
-*/
+
 .s-block {
   &__title {
     @apply center-between mb-4 md:mb-8;
@@ -31,9 +29,6 @@
   }
 }
 
-/*
-  Main slider
-*/
 .s-block--hero-slider {
   .swiper-slide {
     @apply relative bg-gray-800;
@@ -65,10 +60,6 @@
   }
 }
 
-/* Slider-block skeletons (SSR and the lazy placeholders registered in
-   router.tsx): sized like the loaded blocks, not the generic 380px + dots, so
-   nothing below moves when they load (CLS 0.255). Only while a skeleton shows:
-   otherwise the reserved height stays. */
 .s-block--enhanced-slider:has(.s-skeleton-slider),
 .s-block--main-links:has(.s-skeleton-slider),
 .s-block--square-links:has(.s-skeleton-slider) {
@@ -82,15 +73,13 @@
 
 .s-block--enhanced-slider .s-skeleton-slider-image {
   height: auto !important;
-  aspect-ratio: 4 / 3; /* EnhancedSlider's slide ratio, below */
+  aspect-ratio: 4 / 3; 
 
   @media (min-width: 640px) {
     aspect-ratio: 12 / 5;
   }
 }
 
-/* Boxed variant: the loaded slider is `.container`-capped, so the skeleton
-   matches (same width, padding and cap as the container class). */
 .s-block--enhanced-slider-boxed .s-skeleton-slider-image {
   margin-inline: auto;
   max-width: calc(1280px - 20px);
@@ -105,13 +94,10 @@
   }
 }
 
-/* square-links keeps the 144px card look (.slide--cat-entry h-36), not
-   main-links' avatar restyle. */
 .s-block--square-links .s-skeleton-slider-image {
   height: 144px !important;
 }
 
-/* EnhancedSlider's SSR poster of slide 1, laid over the slider until Swiper is up. */
 .enhanced-slider {
   position: relative;
 }
@@ -120,10 +106,9 @@
   position: absolute;
   inset-inline: 0;
   top: 0;
-  z-index: 3; /* takes taps until handover: its CTA works, the controls under it stay inert */
+  z-index: 3; 
 }
 
-/* Banner Block */
 .banner {
   @media screen and (min-width: 768px) {
     &:hover {
@@ -144,7 +129,6 @@
   }
 }
 
-/* Square Banner Block */
 .banner-entry {
   @apply h-[200px] min-h-[200px] bg-gray-100 text-white text-center p-3 xs:p-4 rounded overflow-hidden relative !bg-cover !bg-no-repeat !bg-center;
 
@@ -229,8 +213,6 @@
   }
 }
 
-
-/* Full banner block */
 .full-banner-entry {
   @apply row-span-2 bg-stone-200 transition-opacity hover:opacity-95 bg-center bg-cover text-white text-center p-5 overflow-hidden relative bg-fixed;
   aspect-ratio: 12 / 5;
@@ -279,9 +261,6 @@
   }
 }
 
-/*
-  Tabs Block
-*/
 .tabs-wrapper {
   .tabs__item {
     @apply hidden transition-all duration-300;
@@ -337,16 +316,10 @@
   }
 }
 
-/*
-  Featured-products pill tab bar — full-viewport-width strip, primary/10 ground,
-  rounded buttons that fill with primary on hover / active.
-  Markup: app/components/home/FeaturedProducts.tsx (TabTriggers).
-*/
 .s-block--featured-products {
   .tabs {
     @apply flex items-center justify-center gap-2 mb-6 lg:mb-12 px-4 h-[76px] overflow-x-auto whitespace-nowrap;
-    /* break out of the centered `.container` to span the whole viewport
-       (`.app-inner` clips the ~scrollbar overhang from `100vw`) */
+    
     width: 100vw;
     margin-inline: calc(50% - 50vw);
     background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
@@ -365,13 +338,12 @@
     }
   }
 
-  /* Tabs only: five in a row on desktop, three on tablets. */
+  
   .s-products-list-wrapper.s-products-list-vertical-cards {
     @apply md:grid-cols-3 lg:grid-cols-5 lg:gap-6;
   }
 
-  /* Special offer: the title at the start and compact tabs at the end of one
-     row, instead of the full-width strip. */
+  
   .featured-products__header {
     @apply mb-6 flex flex-wrap items-center justify-between gap-4 lg:mb-8;
 
@@ -394,11 +366,9 @@
     }
   }
 
-  /* Special offer: the highlighted product takes half the row and its four
-     products sit beside it in a 2×2 grid. */
+  
   .featured-products__layout.has-special {
-    /* The offer product is the same for every tab, so it keeps its own size
-       instead of stretching to each tab's grid (which jumped on tab change). */
+    
     align-items: start;
 
     .s-products-list-wrapper.s-products-list-vertical-cards {
@@ -415,8 +385,7 @@
     }
   }
 
-  /* Featured product + products: the sections side by side, each with its
-     featured product beside three list cards. */
+  
   .featured-products__column .s-block__title {
     @apply mb-4;
   }
@@ -434,8 +403,7 @@
     }
   }
 
-  /* The list cards share half a column with the featured product: a small
-     image so the name and price keep most of the width. */
+  
   .featured-products__column-body .s-product-card-horizontal {
     .s-product-card-image {
       @apply w-24 self-center sm:w-28;
@@ -448,8 +416,7 @@
     }
   }
 
-  /* No featured product picked: one list, its first card featured on one
-     side and the other three stacked on the other. */
+  
   .featured-products__column-body .s-products-list-wrapper.featured-products__column-grid {
     grid-template-columns: minmax(0, 1fr);
     @apply gap-4;
@@ -457,7 +424,7 @@
     @screen sm {
       grid-template-columns: repeat(2, minmax(0, 1fr));
 
-      /* descendants: ProductCard wraps each card in a display:contents div */
+      
       .s-product-card-special {
         grid-column: 1;
         grid-row: 1 / span 3;
@@ -469,8 +436,7 @@
     }
   }
 
-  /* Desktop: side-by-side columns end level. Each column fills the row's
-     height down to its list, whose three cards share that height equally. */
+  
   @screen lg {
     .featured-products__column {
       display: flex;
@@ -480,7 +446,7 @@
     .featured-products__column-body {
       flex: 1 1 auto;
 
-      /* SallaProductsList's root around each list */
+      
       > .s-products-list {
         display: flex;
         flex-direction: column;
@@ -498,7 +464,7 @@
   }
 
   .featured-products__special {
-    /* SallaProductsList's root and grid around the fetched card */
+    
     > *,
     .featured-products__special-list {
       display: flex;
@@ -512,9 +478,7 @@
     }
   }
 
-  /* The engine lays the special card out as a row (square image beside its
-     content), which overflowed the column. Stack it: the image fills the
-     height left over by the content, so the card matches the grid beside it. */
+  
   .s-product-card-special {
     display: flex;
     flex-direction: column;
@@ -529,7 +493,7 @@
       flex: 1 1 auto;
       width: 100%;
       height: auto;
-      /* stacked above the grid on small screens: a square image */
+      
       aspect-ratio: 1 / 1;
 
       @screen lg {
@@ -537,7 +501,7 @@
         aspect-ratio: auto;
       }
 
-      /* the engine Image's own wrapper carries an inline 1:1 aspect-ratio */
+      
       > a,
       > a > div:has(> img),
       picture {
@@ -569,7 +533,6 @@
   }
 }
 
-/* feature products*/
 .s-block--features-products {
   &.two-cols {
     .inner {
@@ -579,7 +542,6 @@
   }
 }
 
-/* slider with bg block */
 .s-block--slider-with-bg {
   @apply bg-gray-100 pb-8 sm:pb-16 mt-8 sm:mt-16 first-of-type:mt-0;
 
@@ -610,9 +572,6 @@
   }
 }
 
-/*
-  Main Links Block
-*/
 .slide--cat-entry {
   @apply bg-white rounded h-36 p-3 text-center flex flex-col items-center justify-center transition duration-500 hover:shadow-default hover:text-gray-500 border border-gray-100;
 
@@ -625,18 +584,10 @@
   }
 }
 
-/*
-  offers slider
-*/
 .slide--offer-entry {
   @apply bg-white rounded h-36 text-center flex flex-col items-center justify-between text-gray-600 transition duration-500 hover:shadow-default border border-gray-200;
 }
 
-/*
-  Photos slider — plain linked images/banners in a horizontal scroller with
-  a progress bar + arrows (the same `ScrollCarousel` as the testimonials and
-  products sliders). Markup: app/components/home/PhotosSlider.tsx
-*/
 .s-photos-slider__slide {
   @apply block shrink-0 rounded overflow-hidden bg-gray-100;
   flex: 0 0 88%;
@@ -657,9 +608,7 @@
 }
 
 .s-block--photos-slider {
-  /* Same container treatment as the testimonials carousel: the row starts
-     flush with the container's edge but is free to bleed past it into the
-     viewport edge, instead of being boxed in on both sides. */
+  
   .scroll-carousel__track {
     padding-inline-start: max(1rem, calc(50% - 630px));
     padding-inline-end: 1rem;
@@ -671,16 +620,11 @@
   }
 }
 
-/*
-  Photos slider with text — the photos slider's cards (two in a row on
-  desktop) with the enhanced slider's title, text, button and background video
-  on each. Markup: app/components/home/PhotosSliderWithText.tsx
-*/
 .s-text-photos-slider__slide {
   @apply relative block shrink-0 rounded-2xl overflow-hidden bg-gray-900 text-white hover:no-underline;
   flex: 0 0 88%;
-  aspect-ratio: 4 / 3; /* room for the title, text and button on a phone */
-  container-type: size; /* sizes a YouTube background to cover the card */
+  aspect-ratio: 4 / 3; 
+  container-type: size; 
   scroll-snap-align: start;
 
   @media (min-width: 640px) {
@@ -710,8 +654,7 @@
 }
 
 .s-block--photos-slider-with-text {
-  /* The photos slider's container treatment: the row starts at the
-     container's edge and bleeds past the other into the viewport. */
+  
   .scroll-carousel__track {
     padding-inline-start: max(1rem, calc(50% - 630px));
     padding-inline-end: 1rem;
@@ -726,7 +669,7 @@
     @apply mt-5 sm:mt-8;
   }
 
-  /* `in_container`: boxed to the container on both sides, no bleed. */
+  
   &.s-block--photos-slider-with-text-boxed .scroll-carousel {
     @apply container;
 
@@ -740,7 +683,6 @@
     }
   }
 }
-
 
 .s-block {
   @apply mt-8 sm:mt-16;
@@ -824,7 +766,6 @@
   }
 }
 
-// repeated block with narrow top spacing
 .s-block--features+.s-block--features,
 .s-block--fixed-banner+.s-block--fixed-banner,
 .s-block--banners+.s-block--banners {
@@ -835,9 +776,6 @@
   padding-top: 2em;
 }
 
-/*
-  Fixed Products Grid
-*/
 .s-products-list-wrapper.s-products-list-vertical-cards {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1rem;
@@ -849,24 +787,18 @@
   &.s-products-list-with-filters {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 
-    /* mobile: 2 columns (the unconditional 3-col rule above would otherwise
-       beat the parent's `max-width: 767px` rule) */
+    
     @media (max-width: 767px) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* desktop: 4 columns even with the filter sidebar */
+    
     @media (min-width: 1024px) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 }
 
-/*
-  Component path-based classes
-  Each s-block--{path} extends the original CSS classes it needs.
-  RenderWhenVisible applies s-block s-block--${data.path} as className.
-*/
 %salla-container {
   width: 100%;
   margin-right: auto;
@@ -881,14 +813,8 @@
   @apply overflow-hidden;
 }
 
-/*
-  "Buy again" (the engine's `ReorderProducts`, for signed-in customers; `router.tsx` adds the class). Most have no past
-  order, so the block ends up empty: it reserves nothing and keeps its server skeleton hidden, rather than showing 450px+
-  of blank page for a moment and taking it back. 1px stays so the lazy wrapper's IntersectionObserver still has a
-  target; its margin only counts once there is something to show.
-*/
 .s-block--products-slider.s-block--reorder {
-  min-height: 1px !important; /* beats the wrapper's inline `min-height`, which is its estimate for the block */
+  min-height: 1px !important; 
 
   &:not(:has(.s-products-carousel)) {
     margin-top: 0;
@@ -932,29 +858,24 @@
   @apply bg-gray-100 pt-8 sm:pt-12 pb-8 sm:pb-20;
 }
 
-/* Shared by the enhanced slider and the photos slider with text: the slide
-   button and background video. */
 .s-block--enhanced-slider,
 .s-block--photos-slider-with-text {
-  /* CTA pill under the title / subtitle — `EnhancedSlider.tsx` and
-     `PhotosSliderWithText.tsx` only render it when the slide has a `btnname`. */
+  
   .home-slider__cta {
     @apply mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-1.5 text-sm font-medium text-gray-900 shadow-sm transition-transform hover:scale-[1.03] hover:no-underline sm:mt-8 sm:min-h-[44px] sm:px-6 sm:text-base;
   }
 
-  /* A slide's background video (EnhancedSlider `SlideVideo`): covers the slide
-     over its image and under the overlay (`.overlay-bg:after` comes later). It
-     never takes taps, so swipes and the CTA still work. */
+  
   .bg-cover:has(> .enhanced-slider__video) {
     container-type: size;
-    overflow: hidden; /* the embed is wider than a 4:3 slide; keep it off the next one */
+    overflow: hidden; 
   }
 
   .enhanced-slider__video {
     @apply pointer-events-none absolute inset-0 h-full w-full object-cover;
   }
 
-  /* An embed letterboxes, so it is sized to cover the slide at 16:9 and centred. */
+  
   .enhanced-slider__video--embed {
     inset: 50% auto auto 50%;
     width: max(100cqw, 177.78cqh);
@@ -963,7 +884,7 @@
     translate: -50% -50%;
     transition: opacity 0.4s;
 
-    /* Hidden until YouTube says it plays, so the image shows meanwhile. */
+    
     &:not([data-state='playing']) {
       opacity: 0;
     }
@@ -978,8 +899,7 @@
     position: relative;
   }
 
-  /* Slides (and the SSR poster): 12:5 is too short on a phone for the title,
-     the description and the arrows, so phones get 4:3. */
+  
   .swiper-slide {
     aspect-ratio: 4 / 3;
 
@@ -988,11 +908,7 @@
     }
   }
 
-  /* Optional "in container" layout (twilight.json `in_container` toggle on
-     the home.enhanced-slider block) — boxed width matching `.container`,
-     with rounded corners on the slider as a whole (not per-slide, so the
-     rounding stays put while slides transition underneath it) instead of an
-     edge-to-edge image. */
+  
   salla-slider.in-container {
     @apply container;
 
@@ -1010,17 +926,17 @@
     @apply top-0 transform-none left-0 #{!important};
   }
 
-  /* More than 5 slides needs extra breathing room between the arrows. */
+  
   salla-slider:has(.swiper-slide:nth-child(4)) .s-slider-block__title-nav {
     @apply gap-16;
   }
 
-  /* More than 5 slides needs extra breathing room between the arrows. */
+  
   salla-slider:has(.swiper-slide:nth-child(6)) .s-slider-block__title-nav {
     @apply gap-[100px];
   }
 
-  /* More than 5 slides needs extra breathing room between the arrows. */
+  
   salla-slider:has(.swiper-slide:nth-child(10)) .s-slider-block__title-nav {
     @apply gap-[140px];
   }
@@ -1047,8 +963,7 @@
     }
   }
 
-  /* The chevrons below are drawn for RTL, where prev sits on the right and
-     points right. In LTR prev sits on the left, so both point the other way. */
+  
   [dir='ltr'] & .s-slider-nav-arrow::before {
     transform: scaleX(-1);
   }
@@ -1063,8 +978,7 @@
     mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.5'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M15%206C15%206%209.00001%2010.4189%209%2012C8.99999%2013.5812%2015%2018%2015%2018'/%3E%3C/svg%3E");
   }
 
-  /* Centred on the arrows' line (the nav row above sits at bottom-6 / sm:bottom-8),
-     so the dots and the arrows share one baseline. */
+  
   .swiper-pagination-bullets.swiper-pagination-horizontal.swiper-pagination {
     @apply absolute inset-x-0 bottom-6 sm:bottom-8 z-[2] m-0 flex h-1.5 translate-y-1/2 items-center justify-center gap-1.5;
   }
@@ -1082,19 +996,10 @@
   }
 }
 
-/*
-  Custom testimonials — full-width gray band with a horizontal card scroller.
-  Markup: app/components/home/CustomTestimonials.tsx
-*/
 .s-block--custom-testimonials {
   @apply bg-gray-50 py-10 lg:py-16 overflow-hidden;
 }
 
-/*
-  `salla-reviews` (the engine "testimonials" block, also rendered at the bottom
-  of the product page) always paints its heading + an empty slider even with no
-  reviews. Collapse it while it has no real slides so it leaves no gap.
-*/
 salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   display: none;
 }
@@ -1115,8 +1020,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   &__scroller {
     @apply flex gap-4 lg:gap-6 overflow-x-auto pb-1 cursor-grab;
     scroll-snap-type: x proximity;
-    /* the row starts at the container's start edge (right in RTL) and its tail
-       bleeds to the opposite viewport edge */
+    
     padding-inline-start: max(1rem, calc(50% - 630px));
     padding-inline-end: 1rem;
     scroll-padding-inline-start: max(1rem, calc(50% - 630px));
@@ -1138,8 +1042,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
     button {
       @apply w-11 h-11 rounded-full border border-gray-300 text-gray-600 inline-flex items-center justify-center transition-colors hover:border-primary hover:text-primary;
 
-      /* The chevrons are drawn for RTL, where prev sits on the right and
-         points right; in LTR both point the other way. */
+      
       svg {
         @apply w-5 h-5 ltr:-scale-x-100;
       }
@@ -1189,10 +1092,6 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   }
 }
 
-/*
-  Shared scroll carousel (app/components/common/ScrollCarousel.tsx) — used by the
-  products slider block and the product page's "similar products" slider.
-*/
 .scroll-carousel {
   &__track {
     @apply flex gap-4 lg:gap-6 overflow-x-auto pb-1 cursor-grab;
@@ -1215,13 +1114,12 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
     button {
       @apply w-11 h-11 rounded-full border border-gray-300 text-gray-600 inline-flex items-center justify-center transition-colors hover:border-primary hover:text-primary;
 
-      /* The chevrons are drawn for RTL, where prev sits on the right and
-         points right; in LTR both point the other way. */
+      
       svg {
         @apply w-5 h-5 ltr:-scale-x-100;
       }
 
-      /* At either end of the row. */
+      
       &:disabled {
         @apply cursor-default opacity-40 hover:border-gray-300 hover:text-gray-600;
       }
@@ -1233,18 +1131,11 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   }
 
   &__progress-thumb {
-    /* no transition — it must track `scrollLeft` frame-for-frame, otherwise it
-       lags behind (most visible at the start/end of a scroll). */
+    
     @apply absolute top-0 h-0.5 bg-gray-900 rounded-full;
   }
 }
 
-/*
-  Dot navigation (app/components/common/CarouselDots.tsx) — phones only. Below
-  `md` the scroll carousels and the testimonials swap their progress bar and
-  arrows for it; from `md` up it's hidden and those controls come back. Same
-  dot → pill shape as the photos slider's own pagination above.
-*/
 .carousel-dots {
   @apply mt-5 flex items-center justify-center gap-1.5 md:hidden;
 
@@ -1278,7 +1169,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
     @apply text-lg font-bold text-gray-900;
   }
 
-  /* Mobile shows two cards + a peek of the third; 4–5 across on desktop. */
+  
   &__slide {
     flex: 0 0 calc(43% - 0.5rem);
     scroll-snap-align: start;
@@ -1300,13 +1191,12 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
 .s-block--main-links {
   @extend .s-block--categories;
 
-    /* Three links a row on phones, not the shared slider's two (slider.scss). */
+    
   .slide--one-eighth {
     @apply w-1/3 md:w-1/4 lg:w-[12.5%];
   }
 
-  /* Circular avatar-style items: a rounded, tinted "bubble" holding the image
-     or icon, with the title sitting below it rather than inside a card. */
+  
   .slide--cat-entry {
     @apply flex flex-col items-center gap-3 h-auto p-0 bg-transparent border-0 shadow-none hover:shadow-none hover:text-inherit;
 
@@ -1314,7 +1204,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
       @apply flex shrink-0 items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gray-100 overflow-hidden transition-colors duration-300;
     }
 
-    /* An item's image (a link's own, or a category's) fills the circle. */
+    
     img {
       @apply w-full h-full rounded-full object-cover;
     }
@@ -1343,14 +1233,6 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   @extend .s-block--categories;
 }
 
-/* Quick links before `<salla-slider>` loads. Rendered in the browser (lazy
-   blocks, client navigation), the React wrapper sets `type` as a property, so
-   the element has no `type="carousel"` attribute yet and the components
-   library's styles treat it as a plain slider: every slide but the first
-   hidden (`:not([type='carousel']) … div:nth-child(n+2)`), and no row layout.
-   Show one clipped row instead: the slide widths above fit as many as Swiper
-   will (3 on phones, 4 on tablets, 8 on desktop). `!important` beats the
-   library rule's specificity. */
 .s-block--main-links,
 .s-block--square-links {
   salla-slider:not(.hydrated) > [slot='items'] {
@@ -1361,8 +1243,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
       display: block !important;
     }
 
-    /* Centred while they fit (`centerInsufficientSlides`); start-aligned once
-       they overflow, as auto margins don't go below zero. */
+    
     > div:first-child {
       margin-inline-start: auto;
     }
@@ -1381,11 +1262,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
     @apply p-3;
   }
 
-  /* Mobile: two product cards + a peek of the third, matching the scroll
-     carousel. This block renders a Salla `salla-products-slider`, whose
-     `salla-slider type="carousel"` runs Swiper with `slidesPerView: 'auto'`
-     and `spaceBetween: 0`, so the slide's own width drives how many show; the
-     trailing padding stands in for the carousel's `gap`. */
+  
   @media (max-width: 639px) {
     .swiper-slide {
       width: 43vw;
@@ -1402,12 +1279,6 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   margin-top: 2em;
 }
 
-/*
-  Enhanced square banners — 5-photo hero mosaic: two stacked banners on each
-  side, one tall banner spanning both rows in the center. Only rendered when
-  there are exactly 5 banners (EnhancedSquareBanners.tsx); fewer banners keep
-  the plain `.banner-entry` grid above.
-*/
 .enhanced-square-banners-mosaic {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1476,11 +1347,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
     @apply mt-3 inline-flex items-center justify-center rounded-full bg-white px-6 py-2.5 text-sm font-bold text-gray-900 shadow-lg transition-transform hover:scale-[1.03] hover:no-underline;
   }
 }
-/*
-  Blog — the articles the merchant picked, as cards in the shared scroll
-  carousel: heading in the container, the row bleeding past its other edge
-  (like the testimonials). Markup: app/components/home/Blog.tsx
-*/
+
 .s-block--blog {
   @apply overflow-hidden;
 
@@ -1488,7 +1355,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
     padding-inline-start: max(1rem, calc(50% - 630px));
     padding-inline-end: 1rem;
     scroll-padding-inline-start: max(1rem, calc(50% - 630px));
-    padding-block: 0.5rem; /* room for the cards' shadow */
+    padding-block: 0.5rem; 
   }
 
   .scroll-carousel__controls {
@@ -1497,7 +1364,7 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
 }
 
 .s-blog {
-  /* The band: light gray unless the merchant picks a color (`background_color`). */
+  
   @apply bg-gray-50 py-10 lg:py-16;
 
   &__head {

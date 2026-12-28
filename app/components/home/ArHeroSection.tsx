@@ -28,7 +28,6 @@ export interface ArHeroSectionProps {
   data: { banner?: ArHeroBanner[]; position?: number; [key: string]: unknown };
 }
 
-/** The part of a Swiper instance the pause / play control uses. */
 interface SwiperLike {
   autoplay?: { running: boolean; start: () => void; stop: () => void };
   params: { autoplay?: unknown };
@@ -40,11 +39,6 @@ const ALIGN_X = (value: string) =>
   value === 'center' ? 'text-center items-center' : value === 'start' ? 'text-start items-start' : 'text-end items-end';
 const ALIGN_Y = (value: string) => (value === 'start' ? 'justify-start' : value === 'end' ? 'justify-end' : 'justify-center');
 
-/**
- * Pause / play for the automatic slide change (WCAG 2.2.2), as the fork's `home.js` does it:
- * only a slider with autoplay gets it, the system "reduce motion" setting stops the slide
- * show on load and while it is on, and once the visitor pauses nothing restarts it.
- */
 function useAutoplayControl(api: SwiperLike | null) {
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(true);
@@ -89,24 +83,14 @@ function useAutoplayControl(api: SwiperLike | null) {
   return { ready, playing, toggle };
 }
 
-/**
- * `home.AR-Hero-section` — TALLAH's full-height banner slider: each banner is a
- * `AR-Hero-2`-style slide (backgrounds, title, text, one button), with thin progress-style
- * bullets, and the slides change on their own when there is more than one. Port of
- * `AR-Hero-section.twig` + `home.js` of the fork. The Twig's `data-swiper-parallax` text motion
- * and bullets come from the same `salla-slider` component.
- */
 export const ArHeroSection = memo(function ArHeroSection({ data }: ArHeroSectionProps) {
   const { t, locale } = useTranslation();
   const banners = collectionItems<ArHeroBanner>(data.banner, 'banner', locale);
   const position = data.position ?? 1;
   const many = banners.length > 1;
   const [api, setApi] = useState<SwiperLike | null>(null);
-  // The slider is a web component that only exists once the SDK has loaded, and the server sends its skeleton. Until it
-  // is up, a copy of the first banner stands over the skeleton so the page's biggest paint does not wait for scripts.
   const [poster, setPoster] = useState(true);
   const hidePoster = useCallback(() => {
-    // Two frames: the laid-out slide paints under the copy first, so the swap leaves no gap.
     requestAnimationFrame(() => requestAnimationFrame(() => setPoster(false)));
   }, []);
   const { ready, playing, toggle } = useAutoplayControl(api);
@@ -123,7 +107,6 @@ export const ArHeroSection = memo(function ArHeroSection({ data }: ArHeroSection
 
   if (!banners.length) return null;
 
-  // One banner, used for the slider's slides and for the first-paint copy of the first one (which adds its `media`).
   const renderBanner = (item: ArHeroBanner, index: number, media?: ReactNode) => {
     const title = localizedSetting(item.block_title, locale).trim();
     const subtext = localizedSetting(item.subtext, locale).trim();
@@ -132,8 +115,6 @@ export const ArHeroSection = memo(function ArHeroSection({ data }: ArHeroSection
     const alignX = ALIGN_X(dropdownSetting(item.items_alignment));
     const alignY = ALIGN_Y(dropdownSetting(item.items_alignment_vertical));
     const desktop = cssUrl(imageSetting(item.desktop_bg, locale));
-    // A banner with no phone image uses its desktop one: the Twig leaves it blank, which on a phone is white
-    // light text on a white slide.
     const mobile = cssUrl(imageSetting(item.mobile_bg, locale) || imageSetting(item.desktop_bg, locale));
     const scrim =
       Boolean(title || subtext) &&
@@ -154,7 +135,6 @@ export const ArHeroSection = memo(function ArHeroSection({ data }: ArHeroSection
 
     return (
       <div
-        // The banners have no ids of their own; their order is their identity.
         key={index}
         className={`swiper-slide banner banner-${index + 1} ar-hero-slider__banner${scrim ? ' ar-hero-slider__banner--scrim' : ''} relative flex h-[100svh] flex-col overflow-hidden px-2 py-16 md:h-[90vh] md:px-4`}
         style={{ '--ar-bg-desktop': desktop, '--ar-bg-mobile': mobile } as CSSProperties}
@@ -197,17 +177,10 @@ export const ArHeroSection = memo(function ArHeroSection({ data }: ArHeroSection
     );
   };
 
-  // The slides' images are CSS backgrounds that only exist once the slider has hydrated, so the browser would not
-  // know the first one until then, and it is the page's largest paint. When the hero opens the page, ask for it in the
-  // head: the desktop image from md, the phone image below (which falls back to the desktop one, as the slide does).
   const first = position === 1 ? banners[0] : undefined;
   const firstDesktop = first ? imageSetting(first.desktop_bg, locale) : '';
   const firstMobile = first ? imageSetting(first.mobile_bg, locale) || firstDesktop : '';
 
-  // The first-paint copy draws its image as an `<img>`, not a CSS background: `bootClient` (the engine) holds the app's
-  // scripts and stylesheet back until every `img[fetchpriority="high"]` has loaded, so with the image in the page's
-  // own queue the hero is on screen before they compete with it for bandwidth. `object-fit: cover` centred is the
-  // slide's `background: center / cover`; the phone's dark layer is drawn over it by CSS (`tallah-hero-first-screen.scss`).
   const posterDesktop = imageSetting(banners[0].desktop_bg, locale);
   const posterMobile = imageSetting(banners[0].mobile_bg, locale) || posterDesktop;
   const posterMedia =
@@ -258,7 +231,6 @@ export const ArHeroSection = memo(function ArHeroSection({ data }: ArHeroSection
           </SallaSlider>
 
           {poster && (
-            // Not read, tabbed to or clicked: the real slide takes over; `inert` also keeps it out of the accessibility tree.
             <div className="ar-hero-poster" aria-hidden="true" inert>
               {renderBanner(banners[0], 0, posterMedia)}
             </div>

@@ -1,28 +1,14 @@
-/* =========================================================================
-   Product reviews — restyle of the engine `<salla-comments>` web component
-   (light DOM, `.s-*` classes) to a card layout:
 
-     · desktop: rating summary in a sticky left rail, review list on the right
-     · summary: big average + brown stars, brown breakdown bars
-     · each review: avatar + name row, a compact star pill at the inline-start,
-       body text, and a footer strip (ghost "helpful" button + date)
-
-   Nothing here changes markup — it's all overrides on the classes the
-   component renders. Scoped to `.s-comments-product` so the account-page /
-   blog comment lists keep the engine look. Mounted from
-   `app/components/product/ProductPage.tsx`.
-   ========================================================================= */
 
 .s-comments-product {
-  /* Rating accent — a warm brown that reads as "rating" regardless of the
-     store's primary colour (same rationale as the cart-count badge). */
+  
   --rev-accent: #fbbf24;
   --rev-accent-d: #d8a116;
   --rev-line: #f0f0f0;
   --rev-muted: #9ca3af;
   --rev-ink: #1f2937;
 
-  /* ---- section heading + comment form (full-width band) ---------------- */
+  
   .s-comments-title {
     @apply mb-5 text-xl font-bold;
     color: var(--rev-ink);
@@ -41,7 +27,7 @@
     @apply mt-3;
   }
 
-  /* ---- stacked layout (< lg): rating summary first, then form, then comments */
+  
   @media (max-width: 1023.98px) {
     .s-comments-container {
       display: flex;
@@ -54,11 +40,9 @@
     }
   }
 
-  /* ---- two-column layout (desktop) ----------------------------------- */
+  
   @media (min-width: 1024px) {
-    /* Physical columns, the same in RTL and LTR: the rating summary and the
-       review form float to the RIGHT half; the title, count/sort header and the
-       list sit in the LEFT half (margin-right clears the right half). */
+    
     .s-comments-container {
       --rev-gap: clamp(2rem, 4vw, 4rem);
       display: flow-root;
@@ -79,7 +63,7 @@
     }
   }
 
-  /* ---- rating summary ------------------------------------------------- */
+  
   .s-reviews-summary-wrapper {
     @apply block;
   }
@@ -92,7 +76,7 @@
     @apply p-0;
   }
 
-  /* "التقييم العام" label — the number + stars speak for themselves */
+  
   .s-reviews-summary-overall-label {
     @apply hidden;
   }
@@ -118,8 +102,7 @@
     @apply m-0 text-xs text-inherit;
   }
 
-  /* "%100 أوصوا بالمنتج" — separated from the overall score by a short vertical
-     rule (50% height, centred) drawn as a pseudo-element rather than a border. */
+  
   .s-reviews-summary-header-section {
     @apply relative flex flex-col items-start gap-0.5 ps-5;
 
@@ -139,7 +122,7 @@
     }
   }
 
-  /* star-breakdown bars: "★ N" (inline-end) · bar · "NN%" (inline-start) */
+  
   .s-reviews-summary-rows {
     @apply mt-5 flex flex-col gap-2.5 w-full;
   }
@@ -171,8 +154,7 @@
   .s-reviews-summary-progress {
     @apply block flex-1;
 
-    /* "هدف الحملة" — salla-progress-bar's donation/campaign header, force-set by
-       its lang-subscribe callback; it has no meaning here. */
+    
     .s-progress-bar-header {
       @apply hidden;
     }
@@ -191,16 +173,16 @@
     .s-progress-bar-progress {
       height: 100%;
       border-radius: 9999px;
-      background: var(--rev-accent) !important; /* engine paints it black */
+      background: var(--rev-accent) !important; 
     }
   }
 
-  /* brown stars in the summary's big rating */
+  
   .s-reviews-summary-overall-row .s-rating-stars-btn-star.s-rating-stars-selected {
     fill: var(--rev-accent);
   }
 
-  /* ---- list header ("N تعليقات" + sort) ----------------------------- */
+  
   .s-comments-header {
     @apply mb-4 flex items-center justify-between border-b pb-3;
     border-color: var(--rev-line);
@@ -232,7 +214,7 @@
     @apply mb-3 text-xs;
   }
 
-  /* ---- one review --------------------------------------------------- */
+  
   .s-comments-item {
     @apply block mb-6 pb-6;
 
@@ -243,8 +225,7 @@
 
   .s-comments-item-wrapper {
     @apply relative;
-    /* bottom strip holds the absolutely-placed footer: date (left) and the
-       ghost "helpful" button (right). */
+    
   }
 
   .s-comments-item-inner {
@@ -255,9 +236,7 @@
     @apply h-11 w-11 rounded-full object-cover;
   }
 
-  /* name over verified-buyer line, stacked and hugging the avatar side.
-     `padding-inline-end` reserves room for the star pill on the far side so a
-     long name can't slide under it. */
+  
   .s-comments-item-user-wrapper {
     @apply flex justify-start items-start gap-2.5 mb-0;
   }
@@ -289,12 +268,7 @@
     color: var(--rev-muted);
   }
 
-  /* compact star pill, pinned to the card's far side on the name row.
-     `flex flex-row gap-4 mt-2 mb-4` is the engine's own utility-class wrapper
-     around <salla-rating-stars> — the only bare flex-row child of the inner
-     column. `inset-inline-end` (physical left in this RTL block) puts it
-     opposite the avatar. No numeric value is exposed in the DOM, so it stays a
-     5-star pill rather than "★ 5.0". */
+  
   .s-comments-item-inner > .s-comments-flex-1 > div[class~='flex-row'] {
     @apply absolute m-0 items-center rounded-full px-2 py-1;
     inset-block-start: 1.25rem;
@@ -321,14 +295,13 @@
     }
   }
 
-  /* the factors toggle ("التفاصيل ⌃"), when a review has rating factors */
+  
   .s-comments-item-review-factors-toggle {
     @apply text-xs;
     color: var(--rev-muted);
   }
 
-  /* body text — a rating-only review renders an empty <p>, drop it so it
-     doesn't reserve a blank line */
+  
   .s-comments-item-content-container p {
     @apply mb-0 text-sm leading-7;
     color: #4b5563;
@@ -342,8 +315,7 @@
     @apply mt-2.5 empty:hidden;
   }
 
-  /* footer strip: date pinned to the left, ghost "helpful" button to the right
-     (physical props — the date carries `.s-ltr`, so logical ones would flip) */
+  
   .s-comments-item-like-btn.s-button-wrap {
     @apply inline-flex;
   }
@@ -377,12 +349,12 @@
     @apply m-0 text-xs opacity-60;
   }
 
-  /* "- HH:MM" tail — drop it, the date alone is enough */
+  
   .s-comments-item-time {
     @apply hidden;
   }
 
-  /* admin replies keep the engine treatment, just tint the accent */
+  
   .s-comments-item-admin {
     .s-comments-item-reply-icon {
       color: var(--rev-accent);

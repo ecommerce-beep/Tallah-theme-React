@@ -4,10 +4,7 @@ salla-slider{
   &.details-slider{
     @apply mb-2.5 md:mb-0;
 
-    /* Before Stencil upgrades this element (adds its own `hydrated` class)
-       and Swiper lays the track out, `.swiper-slide` is just a plain block —
-       every slide stacks vertically instead of only the first one showing.
-       Hide the rest until then. */
+    
     &:not(.hydrated) .swiper-slide:not(:first-child){
       display: none;
     }
@@ -20,9 +17,7 @@ salla-slider{
       @apply relative rounded bg-white ring-1 ring-inset ring-gray-100;
     }
 
-    /* Fixed 80×80 thumbnails. The theme `ProductGallery` fork runs the thumbs
-       swiper with `slidesPerView: 'auto'` so it measures this width instead of
-       laying the track out for quarter-width slides. */
+    
     .s-slider-thumbs .s-slider-thumbs-container .swiper-slide{
       width: 80px !important;
       height: 80px !important;
@@ -42,19 +37,18 @@ salla-slider{
       @apply hidden sm:flex;
     }
 
-    /* Desktop keeps the thumb strip; the auto-rendered dots are for mobile. */
+    
     .swiper-pagination{
       @apply hidden;
     }
 
-    /* Mobile: no thumbs — a frosted pill of dots over the image instead.
-       The active dot elongates. */
+    
     @media (max-width: 767px){
       .s-slider-thumbs{
         @apply hidden;
       }
 
-      /* flat, edge-to-edge images — no rounded corners / hairline frame */
+      
       .s-slider-container,
       .swiper-slide,
       .swiper-slide img,
@@ -101,8 +95,6 @@ salla-slider{
     @apply w-1/2 sm:w-2/6 md:w-1/4 lg:w-[12.5%];
   }
 
-
-  // Fix Flickering in Safari 
   .swiper-slide{
     -webkit-transform: translateZ(0);
     -webkit-backface-visibility: hidden;
@@ -134,7 +126,6 @@ salla-slider{
   }
 }
 
-// testimonials-slider
 .s-block--testimonials{
   &.container{
     @apply p-0 lg:px-2.5;
@@ -153,7 +144,6 @@ salla-slider{
   }
 }
 
-
 .best-products-slider {
   .swiper-wrapper {
     @media screen and (min-width: 768px) {
@@ -166,12 +156,10 @@ salla-slider{
   }
 }
 
-//general
 .swiper-button-disabled {
   opacity: 0.5;
 }
 
-// bullet pagination -------
 salla-slider{
   .swiper-pagination-bullet {
     width: 20px;
@@ -190,8 +178,6 @@ salla-slider{
   }
 }
 
-
-// Offer slider
 .offer-slider .s-slider-block__title{
   @apply mb-5 relative; 
 
@@ -214,13 +200,10 @@ salla-slider{
   @apply hidden;
 }
 
-// move to slider component
 model-viewer[style*="width"]:before{
   @apply hidden;
 }
 
-
-// Blog slider
 .blog-slider{
   .swiper-slide img{
     @apply min-h-[380px] max-h-[480px] md:max-h-[680px];

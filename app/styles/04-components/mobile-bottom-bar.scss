@@ -1,15 +1,5 @@
-/* =========================================================================
-   Mobile bottom bar — fixed, floating pill of four tabs (Home · Categories ·
-   Cart · User). Small screens only; hidden from `md` up where the header nav
-   takes over. The active tab (current route, or Categories while the drawer is
-   open) expands into a filled primary pill that reveals its label.
-   Markup: app/components/layout/MobileBottomBar.tsx (mounted in ThemeLayout).
-   ========================================================================= */
 
-/* Space the bar takes at the bottom of the viewport, for content that must not sit under it.
-   Declared next to the bar's own `md:hidden` and as its exact complement, so the two change
-   together: it is `0` wherever the bar is hidden. (`not all and (min-width: 768px)` rather
-   than `max-width: 767px`, which leaves a gap at fractional widths like 767.2px.) */
+
 :root {
   --mobile-bottom-bar-clearance: 0px;
 }
@@ -23,28 +13,15 @@
 .mobile-bottom-bar {
   --mbb-badge-bg: #b3261e;
   --mbb-badge-text: #ffffff;
-  /* Inactive icons read near-black in the design; nudge the theme text colour
-     darker rather than hard-coding so a light-on-dark theme still works. */
+  
   --mbb-muted: color-mix(in srgb, var(--color-text, #7c8082) 55%, #000 45%);
 
-  /* Above every overlay — the nav side panel (z-200), bottom sheets and the
-     user-menu sheet (z-210). Those panels pad their own bottoms to clear it. */
+  
   @apply fixed inset-x-0 bottom-0 z-[220] flex justify-center md:hidden;
   padding: 0 16px calc(12px + var(--safe-bottom));
   pointer-events: none;
 }
 
-/* Glass scrim — its own fixed layer, pinned to the viewport bottom and sitting
-   one z-index below the bar (220), so page content dissolves into it instead of
-   butting against a hard edge. Rendered as a sibling of the bar in
-   MobileBottomBar.tsx.
-
-   iOS-style frosted glass: a heavy blur plus a saturation / brightness lift
-   (Apple's "vibrancy" trick — colour behind bleeds through the frost) under a
-   translucent white tint that ramps from ~72% at the base to nothing up top.
-   The same ramp is the mask, so the blur itself feathers out instead of ending
-   on a hard line. Translucency lives in the gradient's alpha rather than a
-   blanket `opacity`, which would wash the frost out. */
 .mobile-bottom-bar-scrim {
   @apply fixed inset-x-0 bottom-0 z-[219] md:hidden;
   height: calc(72px + var(--safe-bottom));
@@ -68,11 +45,7 @@
   padding: 0 8px;
   box-shadow: 0 8px 30px rgb(0 0 0 / 12%);
   pointer-events: auto;
-  /* Not `overflow: hidden` — on the narrowest phones the active tab's
-     expanded pill (padding + label, below) can come within a few px of the
-     row's total width. Clipping would silently drop a tab (its icon read as
-     "missing"); letting it graze the rounded corner instead keeps every tab
-     visible and tappable. */
+  
 }
 
 .mobile-bottom-bar__item {
@@ -86,18 +59,14 @@
   color: var(--mbb-muted);
   font: inherit;
   cursor: pointer;
-  /* one shared curve + timing for the pill so the grow / colour shift read as
-     a single motion; slower than the label fade so the fill leads. */
+  
   transition:
     color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     padding 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 
   &.is-active {
-    /* Fallback: `--color-primary` is only set client-side, in a `useEffect`
-       (engine `applyTheme`) — before that runs (SSR, first paint, early
-       hydration) the property is unset and the pill would render with no
-       background at all, i.e. invisible against the bar's own white. */
+    
     background: var(--color-primary, #9ca3af);
     color: var(--color-primary-reverse, #ffffff);
     padding: 0 10px;
@@ -120,9 +89,6 @@
   stroke-linejoin: round;
 }
 
-/* The More tab's icon is a sallaicons glyph (no line-icon equivalent for
-   "horizontal ellipsis" in icons.tsx), sized to read at the same visual
-   weight as the 24px stroke icons beside it. */
 .mobile-bottom-bar__icon .sicon-ellipsis {
   font-size: 22px;
   line-height: 1;
@@ -136,7 +102,7 @@
   line-height: 1;
   opacity: 0;
   transform: translateX(4px);
-  /* deactivating: label fades + slides out quickly, then the pill collapses */
+  
   transition:
     max-width 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     margin-inline-start 0.6s cubic-bezier(0.22, 1, 0.36, 1),
@@ -149,7 +115,7 @@
   margin-inline-start: 8px;
   opacity: 1;
   transform: none;
-  /* activating: pill widens first, label eases in a beat later */
+  
   transition:
     max-width 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     margin-inline-start 0.6s cubic-bezier(0.22, 1, 0.36, 1),
@@ -157,11 +123,9 @@
     transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
 }
 
-/* Count badge on the cart icon. Brand-independent red so it always reads as an
-   alert regardless of the store's primary colour. */
 .mobile-bottom-bar__badge {
   @apply absolute flex items-center justify-center rounded-full font-bold;
-  /* Bottom-centred on the icon, matching the header cart badge. */
+  
   bottom: -6px;
   left: 50%;
   transform: translateX(-50%);
@@ -206,25 +170,13 @@
   }
 }
 
-/* Reserve room so the floating bar never covers the end of the page. The bar is
-   `md:hidden`, so this only applies on small screens. On the product page the
-   sticky add-to-cart bar adds more room on top of this (see `product.scss`). */
 @media (max-width: 767px) {
   .app-inner {
-    /* bar (52) + its bottom gap (12) + breathing room (12); body padding
-       already covers the app's inset */
+    
     padding-bottom: calc(76px + var(--flow-safe-bottom));
   }
 }
 
-/* The engine's default product-page "add to cart" bar (`04-components/product.scss`,
-   `.sticky-product-bar`) is also `position: fixed; bottom: 0`, at a far lower
-   z-index (2) than this bar (220) — it would render directly underneath ours,
-   covered and untappable, with `product.scss`'s own `pb-28` reserving space only
-   for its own height, not ours on top of it. Lift it clear of this bar's real
-   footprint (76px, matching the reservation above) and extend the page's reserved
-   space to match. A stopgap until `product.scss` gets its own theme-owned sticky
-   bar (a later PR in this split) with its own coordination. */
 @media (max-width: 767px) {
   body.product-single.is-sticky-product-bar {
     padding-bottom: calc(76px + 112px + var(--safe-bottom)) #{!important};

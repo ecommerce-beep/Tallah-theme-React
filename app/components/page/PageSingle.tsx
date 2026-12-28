@@ -5,27 +5,15 @@ import { Breadcrumb } from '@salla.sa/twilight-theme-engine/common';
 import { useComments } from '@salla.sa/twilight-theme-engine/hooks/useComments';
 import { BlockHookSlot } from '../common';
 
-/** Engine `StaticPage` plus the `type` our forked loader threads through. */
 export type PageWithType = StaticPage & { type?: string };
 
 export interface PageSingleProps {
   page: PageWithType;
 }
 
-/**
- * Theme fork of the engine `PageSingle` (rendered by `app/routes/$slug.page-$id.tsx`).
- *
- * Adds the classic-storefront `information_page.information_page` app hook: on a
- * `customised` page the whole body IS the app-injected block, so we render only
- * the hook — exactly like `page-single.twig`. Every other page type keeps the
- * engine's breadcrumb + article + comments layout.
- *
- * Upgrade notes: `FORKS.md`.
- */
 export function PageSingle({ page }: PageSingleProps) {
   const { commentsKey } = useComments();
 
-  // Matches the engine: strip `&nbsp;` from the merchant-authored HTML.
   const cleanContent = useMemo(
     () => (page.content ? page.content.replace(/&nbsp;/g, ' ') : ''),
     [page.content]

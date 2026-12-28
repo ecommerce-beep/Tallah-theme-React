@@ -1,13 +1,9 @@
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 
 export interface DigitalFilesSettingsProps {
-  /** Number of digital files included */
   count?: number;
-  /** Allowed file formats (array or comma-separated string) */
   formats?: string | string[];
-  /** Download expiration period */
   download_period?: string;
-  /** Whether customer has access to future files */
   access_new_files?: boolean;
 }
 
@@ -19,7 +15,6 @@ export function DigitalFilesSettings({
 }: DigitalFilesSettingsProps) {
   const { t } = useTranslation();
 
-  // Return null if no settings provided
   const hasSettings = count || formats || download_period || access_new_files;
   if (!hasSettings) {
     return null;

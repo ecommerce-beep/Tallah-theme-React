@@ -1,22 +1,15 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { Product, ProductOption } from '@salla.sa/twilight-theme-engine/types';
 
-/** The Twig card showed at most this many values of an option, then a "+N" chip. */
 const MAX_VISIBLE = 3;
 
 type Selection = Record<string, number | string>;
 
-/** The values of an option, from a detail response (`details`) or the older shape (`values`). */
 const valuesOf = (option: ProductOption) =>
   (option.details ?? (option.values as unknown as NonNullable<ProductOption['details']>) ?? []) as NonNullable<
     ProductOption['details']
   >;
 
-/**
- * The options a card lets the customer pick before adding to the cart: color swatches and
- * single-option (size) buttons. A `thumbnail` option has no control: its first value is chosen
- * for the customer, as the Twig card did.
- */
 export function useCardOptions(options: ProductOption[] | undefined) {
   const [chosen, setChosen] = useState<Selection>({});
 
@@ -33,7 +26,6 @@ export function useCardOptions(options: ProductOption[] | undefined) {
 
   const selection = useMemo(() => ({ ...fixed, ...chosen }), [fixed, chosen]);
   const select = useCallback((optionId: number, valueId: number) => setChosen((prev) => ({ ...prev, [optionId]: valueId })), []);
-  /** The first required option still without a value. */
   const missing = (options ?? []).find((option) => option.required && !selection[option.id]);
   const ready = !missing;
 
@@ -44,15 +36,12 @@ interface CardOptionsProps {
   options: ProductOption[];
   selection: Selection;
   onSelect: (optionId: number, valueId: number) => void;
-  /** Only a product on sale takes a choice; the rest show the options greyed out. */
   disabled: boolean;
-  /** "Color : Red" above the swatches, as when the options float over the image. */
   showLabels?: boolean;
   colorLabel: string;
   sizeLabel: string;
 }
 
-/** The color / size controls of one card. Other option types are not shown on the card. */
 export function CardOptions({ options, selection, onSelect, disabled, showLabels, colorLabel, sizeLabel }: CardOptionsProps) {
   const shown = options.filter((option) => option.type === 'color' || option.type === 'single-option');
   if (!shown.length) return null;
@@ -124,5 +113,4 @@ export function CardOptions({ options, selection, onSelect, disabled, showLabels
   );
 }
 
-/** Convenience for callers that only need the product's option list typed. */
 export type CardProduct = Pick<Product, 'id' | 'status' | 'type'>;

@@ -1,4 +1,3 @@
-// Dropdown toggler
 .dropdown__trigger {
   @apply rounded-full overflow-hidden w-10 h-10 font-medium focus:ring-offset-transparent;
 
@@ -56,10 +55,7 @@
     }
   }
 }
-/* ── Account-menu item icons ──────────────────────────────────────────────
-   `<salla-user-menu>` hard-codes its item SVGs, so swap them for the theme's
-   HugeIcons-style set with a CSS mask (keyed off each item's `href`). Items
-   the store doesn't render (wallet, loyalty) keep their built-in icon. */
+
 @mixin account-menu-icon($d) {
   .s-user-menu-dropdown-item-prefix {
     @apply block h-[18px] w-[18px] bg-gray-400;
@@ -118,7 +114,7 @@
     );
   }
 
-  /* Same selector depth as the mixin so this wins on source order. */
+  
   .s-user-menu-dropdown-item-logout
     .s-user-menu-dropdown-item-link
     .s-user-menu-dropdown-item-prefix {

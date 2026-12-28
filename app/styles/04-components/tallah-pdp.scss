@@ -1,10 +1,7 @@
-/*
-  TALLAH product page (`product/single.twig`, `AR_single.scss`, `partials/product/sticky_bar.twig`).
-  Markup: ProductPage.tsx, ProductDetails.tsx, ProductGallery.tsx, TallahPdpParts.tsx.
-*/
+
 
 .tallah-pdp {
-  /* title row: the share + wishlist icons sit at the end, from `lg` (phones get `.tallah-pdp__mobile-actions`) */
+  
   .product-details__title-actions {
     display: none;
 
@@ -14,7 +11,7 @@
     }
   }
 
-  /* gallery: rounded images, the discount / promotion label over the corner */
+  
   .product-gallery .details-slider {
     @apply rounded-none;
   }
@@ -26,8 +23,6 @@
   }
 }
 
-/* --- breadcrumb ---------------------------------------------------------------- */
-/* Desktop: inside the buy column, flush (not the full-bleed bar the listing pages use). */
 .tallah-pdp__crumbs {
   .breadcrumbs {
     width: auto;
@@ -41,7 +36,7 @@
     }
   }
 
-  /* Phones: above the gallery, as in Twig (the generic rule hides the trail below `md`). */
+  
   &--top .breadcrumbs {
     @apply block px-4 py-2;
 
@@ -51,7 +46,6 @@
   }
 }
 
-/* --- wishlist + share row (phones) ------------------------------------------ */
 .tallah-pdp__mobile-actions {
   @apply mt-4 flex items-stretch gap-2;
 
@@ -62,16 +56,15 @@
 
 .tallah-pdp__wishlist {
   @apply flex flex-1 items-center justify-center gap-2 border border-gray-200 bg-transparent px-4 py-3 text-sm font-medium text-primary;
-  /* the Twig's phone button is in the text color, added or not (`.mobile_buttons salla-button button`) */
+  
   color: var(--color-font) !important;
 
-  /* added: the text color, not red (the Twig's heart is black in every state) */
+  
   &.is-added i {
     color: var(--color-font);
   }
 }
 
-/* --- description / reviews tabs: the Twig's `.s-tabs-header` / `.s-tabs-header-item` ---------------------------- */
 .tallah-tabs {
   @apply my-6;
 
@@ -113,7 +106,6 @@
   }
 }
 
-/* --- selling points ------------------------------------------------------------ */
 .tallah-selling-points {
   @apply m-0 flex list-none flex-col items-stretch gap-6 p-0 py-6;
 
@@ -152,7 +144,6 @@
   }
 }
 
-/* --- similar products --------------------------------------------------------- */
 .tallah-pdp__related {
   @apply my-6 overflow-x-hidden px-4 lg:px-10;
 
@@ -162,7 +153,6 @@
   }
 }
 
-/* --- extra image strip --------------------------------------------------------- */
 .tallah-inspire {
   @apply overflow-x-hidden px-4 py-6 md:py-14 lg:px-16;
   background-color: #e9e9e9;
@@ -195,7 +185,6 @@
   }
 }
 
-/* --- desktop sticky buy bar (sticky_bar.twig, `pro1`) ------------------------------ */
 .tallah-sticky-bar {
   @apply fixed inset-x-0 bottom-0 z-50 hidden bg-background shadow-lg;
   transform: translateY(100%);
@@ -243,9 +232,6 @@
   }
 }
 
-/* --- purchase block (single.twig `.sticky-product-bar`) -------------------------------- */
-/* "Price" label + live price on one row, then the quantity stepper beside a square add button;
-   the buy-now widget sits under the button. Phones keep the floating bar from `product.scss`. */
 .tallah-price-label {
   display: none;
 }
@@ -302,8 +288,7 @@
 }
 
 @media (min-width: 641px) {
-  /* buy-now under the add button, across the whole row (single.twig renders it as its own full-width row):
-     the button's wrappers step aside so its two parts take places in the bar's grid. */
+  
   .tallah-pdp .sticky-product-bar {
     > div:has(> .sticky-product-bar__btn),
     .sticky-product-bar__btn,
@@ -334,7 +319,6 @@
   }
 }
 
-/* --- product options: square controls, no card background (AR_single.scss) ----------------- */
 .tallah-pdp .product-form {
   .s-product-options-wrapper,
   .s-product-options-option-container,
@@ -359,10 +343,6 @@
   }
 }
 
-/* --- gallery: the Twig's `AR_single.scss` + `slider.scss` ---------------------------------------------------------
-   A 674px-tall frame at every width: a white slide with a 6px corner and a hairline ring, the image `contain`ed in it
-   (the `slider_background_size` setting), no border or rounding on the container. From `lg` the thumbnails stand in a
-   72px vertical column beside it; below, in a row under it. */
 .tallah-pdp salla-slider.details-slider {
   .s-slider-container {
     height: 674px !important;
@@ -371,7 +351,7 @@
     background-color: transparent;
   }
 
-  /* the image track only: the thumbnails' own track keeps the height its slides give it */
+  
   .s-slider-container:not(.s-slider-thumbs-container) .swiper-wrapper,
   .swiper-autoheight:not(.s-slider-thumbs-container) .swiper-wrapper {
     height: 674px !important;
@@ -382,7 +362,7 @@
     border-radius: 0.375rem;
   }
 
-  /* thumbnails: square-cornered, the ones not showing veiled (the Twig's `::before` film) */
+  
   .s-slider-thumbs .s-slider-thumbs-container .swiper-slide {
     border-radius: 0;
 
@@ -390,7 +370,7 @@
       border-radius: 0;
     }
 
-    /* no ring round a thumbnail, active or not (the Twig drops the theme's rounded one) */
+    
     &::after {
       border-radius: 0;
       --tw-ring-shadow: none;
@@ -416,7 +396,7 @@
 @media (min-width: 1024px) {
   .tallah-pdp salla-slider.details-slider {
     display: flex;
-    flex-direction: row-reverse; /* thumbs first on the inline-start side, as in single.twig */
+    flex-direction: row-reverse; 
     justify-content: flex-start;
     align-items: flex-start;
     gap: 10px;
@@ -424,7 +404,7 @@
     .s-slider-container {
       flex: none;
       width: 100% !important;
-      /* the slider's 16px side margins become the Twig's: none towards the thumbs, 32px on the far side */
+      
       margin-inline: 0 32px;
     }
 
@@ -448,7 +428,7 @@
       flex-direction: column;
     }
 
-    /* five to a column with 8px between: (674 − 4 × 8) / 5 */
+    
     .s-slider-thumbs .s-slider-thumbs-container .swiper-slide {
       width: 100% !important;
       max-width: none;
@@ -459,7 +439,6 @@
   }
 }
 
-/* below `lg` the thumbs run in a row under the image, square, four (six from `sm`) across */
 @media (max-width: 1023px) {
   .tallah-pdp salla-slider.details-slider .s-slider-thumbs {
     display: block;
@@ -481,7 +460,6 @@
   }
 }
 
-/* --- selected products carousel in the buy column (single_side_products) -------------------- */
 .tallah-pdp__side {
   @apply mt-4 border-t pt-4;
   border-color: color-mix(in srgb, var(--color-primary) 15%, white);
@@ -490,8 +468,7 @@
     @apply pb-4 text-base font-semibold leading-6;
   }
 
-  /* the Twig's `.side_products`: four small cards in a row, 12px apart, the image fixed at 171px and the card
-     stripped of its badge, rating, options, hover panel and category */
+  
   .scroll-carousel__track {
     gap: 12px;
   }
@@ -535,7 +512,7 @@
     font-size: 14px;
   }
 
-  /* the add button is a round 32px chip over the image's bottom corner (the Twig's `.in_single`) */
+  
   .tallah-card__actions {
     position: absolute;
     top: calc(171px - 32px - 10px);
@@ -554,7 +531,6 @@
   }
 }
 
-/* --- gallery grid mode (grid_or_slider_products_page) ------------------------------------- */
 .tallah-gallery-grid {
   .swiper-slide {
     @apply block;
@@ -565,9 +541,6 @@
   }
 }
 
-/* --- the buy box: the Twig's square controls (AR_single.scss `.single ...`) --------------------------------------
-   Add to cart and the quantity are 48px, square, the buy-now widget 42px; the pills come from the Raed-era rules in
-   `product.scss` and `quantity-stepper.scss`. */
 .tallah-pdp .main-content {
   salla-add-product-button .s-button-element {
     height: 48px !important;
@@ -618,7 +591,6 @@
   }
 }
 
-/* --- product options: the label over its choices (AR_single.scss `.s-product-options-option`) ----------------------- */
 .tallah-pdp .s-product-options-option {
   display: flex;
   flex-direction: column;
@@ -638,16 +610,13 @@
     font-weight: 300;
   }
 
-  /* the "required" star and the hint are not shown */
+  
   small,
   span {
     display: none;
   }
 }
 
-/* --- size choices as buttons: the Twig's .custom-radio-options (AR_single.scss) ------------------------------------
-   SingleOptionButtons draws them; the select they stand for stays in the page, out of sight, so the widget and its
-   required check keep working on it. */
 .tallah-pdp [data-option-type='single-option'] select[data-tallah-buttons] {
   position: absolute;
   width: 1px;
@@ -713,8 +682,6 @@
   }
 }
 
-/* --- the title heart: the Twig's pair of SVG hearts (single.twig / AR_single.scss) ------------------------------------
-   One shows for each state, both in the text color, the button in the primary color; nothing here is red. */
 .tallah-pdp .btn--wishlist .s-button-text svg {
   width: 20px;
   height: 20px;

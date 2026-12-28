@@ -12,16 +12,6 @@ function Unit({ value, label }: { value: number; label: string }) {
   );
 }
 
-/**
- * The announcement bar above the header (`.top-lace` in `header.twig`): a strip
- * 38px tall in `header-topnav-background`, its content centered: the countdown,
- * the text (from `lg` up), the highlighted text and the icon, in that order. The
- * whole strip is a link when `header_topnav_link_url` is set.
- *
- * Like the Twig theme, the strip is always drawn, empty or not; every part of it
- * is a Theme Editor setting. The countdown is the one part that can vanish: it
- * shows only while its date is in the future.
- */
 export function TopLace() {
   const { t } = useTranslation();
   const { topLace } = useTallahSettings();

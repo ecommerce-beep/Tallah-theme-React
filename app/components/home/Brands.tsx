@@ -19,7 +19,6 @@ export interface BrandsProps {
 export const Brands = memo(function Brands({ data }: BrandsProps) {
   const { brands, title, show_all: showAll } = data;
   const { t } = useTranslation();
-  // Twig's brands block shows "View All" by the theme's setting; the component sends no `show_all`.
   const { theme } = useTwilight();
   const showMoreButton = theme?.settings?.is_more_button_enabled;
 

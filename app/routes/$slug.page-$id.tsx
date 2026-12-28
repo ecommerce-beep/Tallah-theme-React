@@ -9,7 +9,6 @@ export const Route = createFileRoute('/{-$locale}/$slug/page-{$id}')({
     const data = await pageApi.findOrThrow(params.id);
     return {
       page: {
-        // RouteId.PAGE_SINGLE, which the engine does not export.
         slug: 'page-single',
         id: data.id,
         title: data.name,

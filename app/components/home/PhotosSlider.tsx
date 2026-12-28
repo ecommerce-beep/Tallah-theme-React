@@ -19,12 +19,6 @@ export interface PhotosSliderProps {
   };
 }
 
-/**
- * `photos-slider` home block. Replaces the engine's Swiper
- * (`<salla-slider type="carousel">`) with the theme's {@link ScrollCarousel}
- * — a native scroll row with a progress bar + arrows, matching the homepage
- * testimonials / products carousels. Styling: `04-components/home-blocks.scss`.
- */
 export const PhotosSlider = memo(function PhotosSlider({ data }: PhotosSliderProps) {
   const { t } = useTranslation();
   const items = data.items || [];

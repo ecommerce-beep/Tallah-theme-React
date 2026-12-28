@@ -32,7 +32,6 @@ interface BranchProps {
   toggleLabel: (title: string) => string;
 }
 
-/** One level of the list; an item with children gets a toggle beside its link and a nested level under it. */
 function Branch({ items, expanded, onToggle, onNavigate, idPrefix, toggleLabel }: BranchProps) {
   return (
     <ul className="tallah-mobile-menu__list">
@@ -78,16 +77,6 @@ function Branch({ items, expanded, onToggle, onNavigate, idPrefix, toggleLabel }
   );
 }
 
-/**
- * The mobile menu (`< lg`): the store's header menu as one vertical list. A link with
- * children has a toggle beside it that opens them (nested, as deep as the menu goes)
- * beneath it; the link itself still goes to the category.
- *
- * It slides in from the inline-start under the header bar over a dimmed page, as a modal
- * drawer: `inert` while closed, scroll locked and focus kept inside while open, and
- * Escape / the backdrop close it, returning focus to the burger. Sits in the bar's own
- * stacking context, so the burger stays visible.
- */
 export function MobileMenu({ open, onClose }: MobileMenuProps) {
   const { t } = useTranslation();
   const { data: rawItems = NO_ITEMS } = useQuery(menu.queries.header());

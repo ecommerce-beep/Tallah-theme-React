@@ -9,7 +9,6 @@ import { SlideVideo, useSlideVideos, type SliderBanner } from './EnhancedSlider'
 export interface PhotosSliderWithTextProps {
   data: {
     slides?: SliderBanner[];
-    /** twilight.json `auto_play`: scroll to the next card on a timer. On unless switched off. */
     auto_play?: boolean;
     in_container?: boolean;
     position?: number;
@@ -53,7 +52,6 @@ function SlideCard({
     </>
   );
 
-  // Without a button, a link makes the whole card clickable (no link inside a link).
   if (!button && slide.url) {
     return (
       <Link to={slide.url} className="s-text-photos-slider__slide">
@@ -64,11 +62,6 @@ function SlideCard({
   return <div className="s-text-photos-slider__slide">{content}</div>;
 }
 
-/**
- * `photos-slider-with-text` home block: the photos slider's two-per-row cards
- * ({@link ScrollCarousel}) with the enhanced slider's per-slide title, text,
- * button and background video. Styling: `04-components/home-blocks.scss`.
- */
 export const PhotosSliderWithText = memo(function PhotosSliderWithText({
   data,
 }: PhotosSliderWithTextProps) {
@@ -91,9 +84,6 @@ export const PhotosSliderWithText = memo(function PhotosSliderWithText({
         autoPlay={slides.length > 1 && data.auto_play !== false}
       >
         {slides.map((slide, index) => (
-          // A static settings list whose items have no id: see
-          // .react-doctor/false-positives.md.
-          // react-doctor-disable-next-line react-doctor/no-array-index-as-key
           <SlideCard key={index} slide={slide} index={index} motionAllowed={motionAllowed} />
         ))}
       </ScrollCarousel>

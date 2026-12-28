@@ -12,7 +12,6 @@ import {
 } from '../icons';
 import { openStoreSwitcher, type StoreSwitcher } from '../../lib/storeSwitchers';
 
-/** One topnav trigger: leading icon, current-selection label, caret. */
 function TopnavAction({
   icon,
   label,
@@ -36,11 +35,6 @@ function TopnavAction({
   );
 }
 
-/**
- * The store's phone and email at the end of the top bar. Rendered here rather
- * than by `<salla-contacts is-header>`, which draws nothing until the SDK has
- * loaded and then pushed the switchers aside; these come with the page.
- */
 function TopnavContacts({ phone, email }: { phone?: string; email?: string }) {
   if (!phone && !email) return null;
 
@@ -64,15 +58,6 @@ function TopnavContacts({ phone, email }: { phone?: string; email?: string }) {
   );
 }
 
-/**
- * Top bar for the "default" header layout — the footer menu on the start side
- * and the language / branch / currency switchers on the end side. Desktop only
- * (`lg+`); on smaller screens the header collapses to the shared mobile bar.
- * Each opens through `openStoreSwitcher` (`lib/storeSwitchers.ts`): the
- * shared modals on the web, the app's own sheets for language and currency
- * inside the Salla app. Styling: `header.scss`
- * (`.site-header__topnav`).
- */
 export function HeaderTopnav() {
   const { t, languageName } = useTranslation();
   const { store, currency } = useTwilight();

@@ -19,6 +19,8 @@ module.exports = {
     // (SallaApp/twilight#2107), so the safelist is no longer compiled here.
     './node_modules/@salla.sa/twilight-components-react/dist/**/*.js',
   ],
+  // Classes on SDK-rendered markup that no theme file spells out as a class name.
+  safelist: ['s-ltr', 's-tabs-header-item', 's-button-small', 's-button-primary-outline', 's-filters-widget-content'],
   darkMode: 'class', // or 'media' or 'class'
   theme: {
     container: {

@@ -1,10 +1,5 @@
-/*
-  Product listing (category / search / brand / offers) — ported from TALLAH's
-  `product/index.twig`, `AR-Index.scss` and the inline mobile grid switch.
-  Markup: app/components/product/ProductListPage.tsx
-*/
 
-/* --- toolbar ---------------------------------------------------------------- */
+
 .AR-index {
   @apply bg-background;
 
@@ -14,7 +9,7 @@
     box-shadow: none;
   }
 
-  /* filter trigger (phones / tablets): the Twig `.filters-trigger` box */
+  
   .filters-trigger {
     @apply items-center justify-center border border-primary p-1.5 text-primary;
     display: inline-flex;
@@ -28,10 +23,7 @@
     }
   }
 
-  /*
-    The phone / tablet one / two column switch: a framed pair of icon buttons, each a 40px square (the tap target),
-    the selected one filled in the primary color. Hidden from lg, where the grid is fixed.
-  */
+  
   .tallah-view-toggle {
     @apply inline-flex shrink-0 items-stretch overflow-hidden border border-primary;
   }
@@ -59,12 +51,10 @@
   }
 }
 
-/* --- grid ------------------------------------------------------------------- */
 .s-products-list-wrapper.s-products-list-filters-results {
   @apply gap-2;
 }
 
-/* Phones / tablets: the 1 / 2 column switch (the Twig `grid-cols-1` / `grid-cols-2`). */
 @media (max-width: 1023px) {
   .s-products-list-wrapper.s-products-list-vertical-cards.tallah-list-grid.tallah-list-grid--one-column {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -74,12 +64,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /*
-    The remembered view before React has hydrated: the server always renders the two column grid, and the inline script
-    in `ProductListPage` (`GridViewScript`) copies the saved choice to `<html data-grid-view>`. These win over the class
-    by specificity (the attribute and `html` on top of the class rule's four classes), only while the two disagree; afterwards they match it, and `usePref` keeps the attribute
-    equal to the state.
-  */
+  
   html[data-grid-view='one-column'] .AR-index .s-products-list-wrapper.s-products-list-vertical-cards.tallah-list-grid {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
@@ -95,20 +80,10 @@
   }
 }
 
-/*
-  Listing width, as the Twig theme's `.container` (`02-generic/common.scss`, see `tallah-footer.scss`): full width with
-  side padding that grows by breakpoint, instead of the starter's 1280px cap with 10px padding. Measured on the
-  original category page: 16px at 375 / 390, 32px at 768, 48px at 1024, 64px from 1280 (1521px wide, grid 1393px at 1536).
-*/
 .tallah-list-container.container {
   @apply max-w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16;
 }
 
-/*
-  Filter-less lists (no sidebar) — the grid takes the full row. Measured on the original category page, whose
-  `.s-products-list-vertical-cards` gap steps 10px / 16px (sm) / 24px (md), and whose columns stay at the phone / tablet
-  two until 1280px, then 4 (4 x 330.2px + 3 x 24px at 1536px). Below 1024px the 1 / 2 column switch above applies.
-*/
 .AR-index .s-products-list-wrapper.s-products-list-vertical-cards.tallah-list-grid:not(.s-products-list-with-filters),
 .s-products-list-wrapper.s-products-list-vertical-cards.s-products-list-cols-5 {
   gap: 0.625rem;
@@ -130,7 +105,6 @@
   }
 }
 
-/* --- filters (AR-Index.scss) ------------------------------------------------- */
 #filters-menu,
 #filters-menu-mobile {
   .s-filters-widget-container {
@@ -187,10 +161,7 @@
     @apply border-primary bg-primary text-background;
   }
 
-  /*
-    The Apply button (`FiltersPanel.tsx`) is the way to commit a range, so the SDK's arrow button (kept in the page: the
-    Apply button presses it) is not shown beside the fields while that one is there.
-  */
+  
   salla-price-range:has(.tallah-price-apply) .s-price-range-inputs salla-button {
     @apply hidden;
   }
@@ -204,7 +175,7 @@
     color: #c70036;
   }
 
-  /* As the filters' "more" button: a square, primary block (here a full-width one, at the end of the price section). */
+  
   .tallah-price-apply__btn {
     @apply inline-flex h-11 w-full items-center justify-center border border-primary bg-primary px-4 text-center text-base text-background transition-opacity;
 
@@ -226,7 +197,7 @@
     border-color: #c70036;
   }
 
-  /* +/- accordion marker: the Twig theme swaps the plus for a chevron */
+  
   .s-filters-widget-plusminus::before {
     @apply hidden;
   }

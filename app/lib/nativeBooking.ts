@@ -12,7 +12,6 @@ interface SallaBookingSdk {
   event?: { dispatch?: (name: string, data?: unknown) => void };
 }
 
-/** The `<salla-add-product-button>` instance the SDK hands a `componentDidLoad` hook. */
 interface AddProductButton {
   host: HTMLElement;
   productId?: unknown;
@@ -22,11 +21,6 @@ interface AddProductButton {
   failed?: { emit: (error: unknown) => void };
 }
 
-/**
- * Asks the Salla app to open the booking page (`mobile::booking.open`) with its url
- * instead of the web page loading inside the app. Mirrors the button's own
- * `addBookingProduct`, but calls `salla.booking.add` without its redirect.
- */
 export async function openNativeBooking(button: AddProductButton): Promise<void> {
   const salla = window.salla as unknown as SallaBookingSdk | undefined;
   if (salla?.config?.isGuest?.()) {
@@ -48,11 +42,6 @@ export async function openNativeBooking(button: AddProductButton): Promise<void>
 
 let registered = false;
 
-/**
- * Inside the Salla app, a product card's "Book now" button hands the booking page
- * to the app (see {@link openNativeBooking}). Outside the app, and for the product
- * page's own button, the button keeps opening the booking page itself.
- */
 export function registerNativeBookingHook(): void {
   if (registered) return;
   registered = true;

@@ -5,7 +5,6 @@ import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { imageSetting, localizedSetting, safeHref } from '../../lib/localizedSetting';
 
-/** The product page's `selling-points` collection (`single.twig`): an icon, a title, a line and an optional link each. */
 export interface SellingPoint {
   image: string;
   title: string;
@@ -14,7 +13,6 @@ export interface SellingPoint {
   linkText: string;
 }
 
-/** Reads the Theme Editor collection; items arrive keyed by field id, bare or prefixed with `selling-points.`. */
 export function readSellingPoints(raw: unknown, locale: string, learnMore: string): SellingPoint[] {
   if (!Array.isArray(raw)) return [];
   const pick = (item: Record<string, unknown>, id: string) => item[id] ?? item[`selling-points.${id}`];
@@ -32,7 +30,6 @@ export function readSellingPoints(raw: unknown, locale: string, learnMore: strin
     .filter((point) => point.title || point.description || point.image);
 }
 
-/** Icon + text rows under the buy box: a row per point on phones, a row of columns or a list on `lg`. */
 export function SellingPoints({ points, view }: { points: SellingPoint[]; view: 'horizontal' | 'vertical' }) {
   if (points.length === 0) return null;
   return (
@@ -64,21 +61,15 @@ export function SellingPoints({ points, view }: { points: SellingPoint[]; view: 
   );
 }
 
-/** Wishlist + share row shown under the form on phones (the title row carries them on `lg`). */
 export function MobileActions({ children }: { children: ReactNode }) {
   return <div className="tallah-pdp__mobile-actions lg:hidden">{children}</div>;
 }
 
-/**
- * Description / reviews tabs (`<salla-tabs>` in Twig). Both panels stay mounted so the reviews widget
- * keeps its state, and the inactive one is `hidden`.
- */
 export function ProductTabs({
   description,
   reviews,
 }: {
   description: ReactNode;
-  /** `null` hides the reviews tab (the store has product ratings off). */
   reviews: ReactNode | null;
 }) {
   const { t } = useTranslation();
@@ -122,7 +113,6 @@ export function ProductTabs({
   );
 }
 
-/** Extra image strip below the page (`image_collection` + `img_in_single`): a scroll-snap row, no slider library. */
 export function InspireGallery({
   images,
   title,
@@ -130,7 +120,6 @@ export function InspireGallery({
 }: {
   images: string[];
   title: string;
-  /** `bg_color_gellary` — single.twig's inline background; the stylesheet's grey stays when unset. */
   backgroundColor?: string;
 }) {
   if (images.length === 0) return null;
@@ -148,11 +137,6 @@ export function InspireGallery({
   );
 }
 
-/**
- * `partials/product/sticky_bar.twig` (design `pro1`), desktop only: a bar at the bottom with the product's
- * image, name, price and an add button, shown once the form's own add button has scrolled out of view. Its
- * button presses the form's one, so the options validation and the cart call stay the form's.
- */
 export function StickyBuyBar({ product }: { product: Product }) {
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
@@ -178,7 +162,6 @@ export function StickyBuyBar({ product }: { product: Product }) {
     };
   }, [product.id]);
 
-  // Sold out with nothing to sign up for: there is no purchase for the bar to offer.
   if (product.is_out_of_stock && product.status !== 'out-and-notify') return null;
 
   return (

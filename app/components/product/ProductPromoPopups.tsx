@@ -5,16 +5,6 @@ import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useDialogFocus } from '../../hooks/useDialogFocus';
 import { imageSetting, localizedSetting } from '../../lib/localizedSetting';
 
-/**
- * The two marketing popups of the original TALLAH product page (`assets/js/product.js`, settings read in
- * `layouts/master.twig`):
- *  - availability notification: out-of-stock products only (`out` / `out-and-notify`), 2s after the page opens,
- *    an email form posted (no-cors) to `newsletter_url_product`;
- *  - category offer: products of `collection_categories`, once the visitor has scrolled 600px, with a
- *    "don't remind me again" box remembered in `localStorage`.
- * Both are driven only by the existing `newsletter_*` / `collection_*` settings.
- */
-
 const DONT_REMIND_KEY = 'collection_sp_modal_dont_remind';
 
 type Lang = 'ar' | 'en';
@@ -52,13 +42,11 @@ const MESSAGES: Record<Lang, Record<string, string>> = {
   },
 };
 
-/** A switch setting: on unless the merchant switched it off (the manifest default is on). */
 export function isSettingOn(value: unknown): boolean {
   if (value === undefined || value === null) return true;
   return !(value === false || value === 0 || value === '' || value === '0' || value === 'false');
 }
 
-/** app.js `isUsableSubscriptionUrl`: the editor default and links back to the current page are not endpoints. */
 export function isUsableSubscriptionUrl(value: unknown, current: URL | Location): boolean {
   if (typeof value !== 'string' || !value.trim()) return false;
   let url: URL;
@@ -73,7 +61,6 @@ export function isUsableSubscriptionUrl(value: unknown, current: URL | Location)
   return !isEditorDefault && !isCurrentPage;
 }
 
-/** `collection_categories` arrives as ids, `{ value }` items, or `{ value: [...] }` (Twig's shape). */
 export function readCategoryIds(raw: unknown): number[] {
   const list = Array.isArray(raw)
     ? raw
@@ -107,7 +94,6 @@ function CloseButton({ label, onClick }: { label: string; onClick: () => void })
   );
 }
 
-/** Shared shell: backdrop, dialog semantics, focus trap + restore, Esc and backdrop-click to close. */
 function Modal({
   id,
   titleId,
@@ -186,7 +172,6 @@ function NotifyPopup({
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    // Never submit (or report success) when no real URL is configured
     if (!isUsableSubscriptionUrl(url, window.location)) {
       notify().error?.(m.unavailable);
       return;
@@ -201,7 +186,6 @@ function NotifyPopup({
       return;
     }
     setSending(true);
-    // The request is sent in no-cors mode, so the reply cannot be read: only confirm that it was sent
     const body = new FormData();
     body.append('EMAIL', value);
     fetch(url, { method: 'POST', body, mode: 'no-cors' })
@@ -358,14 +342,12 @@ export function ProductPromoPopups({
     Number.isFinite(categoryId) &&
     categories.includes(categoryId);
 
-  // Availability notification: only with a real subscription URL, 2s after the page opens.
   useEffect(() => {
     if (!notifyEnabled || !isUsableSubscriptionUrl(settings.newsletter_url_product, window.location)) return;
     const timer = window.setTimeout(() => setNotifyOpen(true), 2000);
     return () => window.clearTimeout(timer);
   }, [notifyEnabled, settings.newsletter_url_product, product.id]);
 
-  // Category offer: once, after 600px of scrolling, unless the visitor asked not to be reminded.
   useEffect(() => {
     if (!offerEnabled) return;
     try {

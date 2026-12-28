@@ -29,7 +29,6 @@ export interface ArProductsBannerProps {
   };
 }
 
-/** The Twig's `sicon-caret-*` glyph; the icon font this store loads may not carry it, so it is an SVG. */
 function Caret({ right }: { right: boolean }) {
   return (
     <ChevronDownIcon
@@ -40,14 +39,6 @@ function Caret({ right }: { right: boolean }) {
   );
 }
 
-/**
- * `home.AR-Products-banner` — a tall image beside a two-up product slider. Port of
- * `AR-Products-banner.twig`: a title row over the slider on `lg` (a link-first heading and
- * round arrows above it on phones), and the image's own link at its bottom corner. The Twig
- * used Salla's Swiper with `slidesPerView: 2`; this is a native scroll-snap row driven by the
- * same arrows. In Arabic the edge arrows point outward and the right one advances, as in
- * the Twig (checked against the live store).
- */
 export const ArProductsBanner = memo(function ArProductsBanner({ data }: ArProductsBannerProps) {
   const { t, locale } = useTranslation();
   const track = useRef<HTMLDivElement>(null);
@@ -68,10 +59,8 @@ export const ArProductsBanner = memo(function ArProductsBanner({ data }: ArProdu
   const items = result?.items ?? [];
   const single = items.length === 1;
   const edges = useCarouselEdges(track, items.length);
-  // No arrows when the products fit the row (they could not move it).
   const showArrows = !single && items.length > 0 && edges.scrollable;
 
-  /** `1` forward / `-1` back, whichever way the row reads. */
   const step = (dir: 1 | -1) => {
     const el = track.current;
     if (el) el.scrollBy({ left: dir * forwardSign(el) * slideStep(el, el.clientWidth / 2), behavior: 'smooth' });
@@ -80,8 +69,6 @@ export const ArProductsBanner = memo(function ArProductsBanner({ data }: ArProdu
   const prevLabel = t('blocks.home.reviews_prev', 'Previous');
   const nextLabel = t('blocks.home.reviews_next', 'Next');
 
-  // Desktop edge arrows: the first one sits at the inline start. In Arabic it advances, and
-  // both point outward; in English the start arrow goes back.
   const edgeArrow = (side: 'start' | 'end') => {
     const advances = rtl ? side === 'start' : side === 'end';
     const pointsRight = rtl ? side === 'start' : side === 'end';
@@ -98,7 +85,6 @@ export const ArProductsBanner = memo(function ArProductsBanner({ data }: ArProdu
     );
   };
 
-  // Phone arrows above the row: previous at the inline start, next at the inline end.
   const topArrow = (dir: 1 | -1) => (
     <button
       type="button"
@@ -164,8 +150,6 @@ export const ArProductsBanner = memo(function ArProductsBanner({ data }: ArProdu
               )}
 
               {showArrows && (
-                // Spans the row so the arrows sit at its edges, so it must not catch the pointer
-                // itself: only the buttons do, and the cards under the gap stay clickable / draggable.
                 <div className="pointer-events-none absolute left-0 top-[45%] z-2 mx-auto flex h-fit w-full items-center justify-between gap-2 max-lg:hidden">
                   {edgeArrow('start')}
                   {edgeArrow('end')}

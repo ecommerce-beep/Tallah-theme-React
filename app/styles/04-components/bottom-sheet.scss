@@ -1,7 +1,4 @@
-/* Bottom sheet — slide-up panel + backdrop.
-   Markup: app/components/common/BottomSheet.tsx. Enter / exit are driven by
-   `.is-open` on `.bottom-sheet-root`; the component keeps it mounted through
-   the exit and flips the class after a forced reflow. */
+
 .bottom-sheet-root {
   @apply fixed inset-0 z-[210];
   pointer-events: none;
@@ -32,10 +29,7 @@
     transform: translateY(0);
   }
 
-  /* clear the mobile bottom bar, which sits on top of the sheet (z-220) */
-  // @media (max-width: 767px) {
-  //   padding-bottom: calc(76px + var(--safe-bottom));
-  // }
+  
 }
 
 .bottom-sheet__handle {

@@ -1,26 +1,17 @@
-/*
-  TALLAH home blocks with a slider: `home.AR-Hero-section` and `home.AR-Custom-testimonials`.
-  Same variable convention as tallah-home.scss: an unset color falls back to the theme's look.
-*/
 
-/* AR-Hero-section -------------------------------------------------------- */
-/* The block's margin and its loading skeleton's size live in the file the critical CSS shares. */
+
 @import './tallah-hero-first-screen';
 
 .AR-slider-hero-section {
-  /*
-    The engine's carousel container pads its start side by 3rem and pulls itself out by -10px, so the slides were
-    342px wide in a 375px phone and the next banner showed beside them. The Twig fixed it for RTL only
-    (`.carousel-slider .swiper:where([dir=rtl]) { padding-left: 0 }`); a full-width hero needs neither side.
-  */
+  
   .carousel-slider .swiper {
     padding-inline: 0;
     margin-inline: 0;
   }
 
-  /* The slide's own box (`.ar-hero-slider__banner`) and its bottom button live in the file the critical CSS shares. */
+  
 
-  /* Only the slide in view takes clicks, so a hidden banner's link never catches one. */
+  
   &.ar-hero-slider--many {
     .swiper-slide {
       pointer-events: none;
@@ -31,7 +22,7 @@
     }
   }
 
-  /* Thin bullets that fill the bar, as the Twig's `.swiper-pagination-bullet` (2px, flex 1). */
+  
   .ar-hero-slider__bullets {
     position: absolute !important;
     display: flex;
@@ -45,12 +36,12 @@
     transform: translateX(-50%);
     z-index: 6;
     pointer-events: none;
-    /* Swiper's own pagination rules, which `salla-slider` brings with it; `ArHeroSectionSsr` (prototype) does not load it. */
+    
     text-align: center;
     transition: opacity 0.3s;
 
     .swiper-pagination-bullet {
-      /* Swiper's own 4px side margin stays: with the 0.5rem gap it leaves 178px bullets in the 25% bar. */
+      
       margin: 0 4px;
       border-radius: 0;
       opacity: 0.6;
@@ -68,7 +59,7 @@
     }
   }
 
-  /* Pause / play for the automatic slide change (WCAG 2.2.2). */
+  
   .hero-autoplay-toggle {
     position: absolute;
     z-index: 6;
@@ -91,12 +82,8 @@
   }
 }
 
-/* AR-Custom-testimonials ------------------------------------------------- */
-/* The gap between home blocks (and above the footer) is the `.s-block` margin alone (2rem, 4rem from sm); the AR
-   blocks carry no vertical padding of their own, so every gap is the same. */
-
 .AR-testimonials {
-  /* 1.5 / 2 / 3 / 4 cards per view from 0 / 400 / 640 / 860px, 4px apart (the Twig's Swiper config). */
+  
   --ar-testimonials-per-view: 1.5;
 
   @media (min-width: 400px) {

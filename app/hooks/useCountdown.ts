@@ -20,12 +20,6 @@ const split = (diff: number): Countdown => ({
   seconds: Math.floor((diff / 1000) % 60),
 });
 
-/**
- * Time left until `target` (any `Date`-parsable string), ticking each second.
- * `null` while there is nothing to show: no date, an invalid one, one already
- * past, and on the server / first client paint (so SSR and hydration agree).
- * The interval stops once the countdown ends.
- */
 export function useCountdown(target?: string | null): Countdown | null {
   const end = parse(target);
   const [now, setNow] = useState<number | null>(null);

@@ -23,20 +23,12 @@ export interface ArSpecialBannerItem {
 export interface ArSpecialBannerProps {
   data: {
     banner?: ArSpecialBannerItem[];
-    /** Declared in twilight.json, but the Twig block never reads it: the text is always at the start. */
     center_text?: boolean;
     position?: number;
     [key: string]: unknown;
   };
 }
 
-/**
- * `home.AR-special-banner` — TALLAH's row of full-bleed image banners (two side by side
- * from `md`, stacked below), each with its own title, text and button. Port of
- * `AR-special-banner.twig`; the background (the desktop one for every width when a banner
- * has no mobile image) and colors are CSS variables per banner
- * (`styles/04-components/tallah-home.scss`).
- */
 export const ArSpecialBanner = memo(function ArSpecialBanner({ data }: ArSpecialBannerProps) {
   const { locale } = useTranslation();
   const banners = collectionItems<ArSpecialBannerItem>(data.banner, 'banner', locale);
@@ -56,7 +48,6 @@ export const ArSpecialBanner = memo(function ArSpecialBanner({ data }: ArSpecial
 
           return (
             <div
-              // The banners have no ids of their own; their order is their identity.
               key={index}
               className={`banner-height banner banner-${index + 1} ar-special__banner relative flex w-full flex-col items-start justify-end overflow-hidden px-4 py-4 md:w-1/2 md:py-6`}
               style={{ '--ar-bg-desktop': desktop, '--ar-bg-mobile': mobile } as CSSProperties}

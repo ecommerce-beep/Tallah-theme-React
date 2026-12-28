@@ -11,10 +11,6 @@ interface PriceMount {
 
 const INPUT = '.s-price-range-number-input';
 
-/**
- * The `<salla-price-range>` widgets inside `root`, each with a node for the Apply button appended to it. They are
- * drawn by the SDK after the page is up (and again after a filters reset), so they are watched for.
- */
 function usePriceMounts(root: React.RefObject<HTMLElement | null>): PriceMount[] {
   const [mounts, setMounts] = useState<PriceMount[]>([]);
 
@@ -53,15 +49,6 @@ function usePriceMounts(root: React.RefObject<HTMLElement | null>): PriceMount[]
   return mounts;
 }
 
-/**
- * The Apply button of one price range, and the checks before it commits.
- *
- * The SDK widget reads its two fields only when each loses focus (`blur`) and then applies through a small arrow
- * button. A tap on that button does not move focus in Safari / iOS, and Enter in a field does not apply, so the
- * range typed was dropped and the filter went out as `min 0, max ''`: nothing changed. Here the fields are
- * committed (a `blur` each) just before the SDK's own button is pressed, so its state, the address bar and the
- * `salla-filters::changed` event all carry what is on screen, through the one filtering mechanism there is.
- */
 function PriceApply({ host, busy }: { host: HTMLElement; busy: boolean }) {
   const { t } = useTranslation();
   const [values, setValues] = useState({ min: '', max: '' });
@@ -88,10 +75,9 @@ function PriceApply({ host, busy }: { host: HTMLElement; busy: boolean }) {
     (host.querySelector<HTMLElement>('salla-button button') ?? host.querySelector<HTMLElement>('salla-button'))?.click();
   }, [host, inputs]);
 
-  // The fields belong to the SDK: follow them from the widget's own node, whichever way they change.
   useEffect(() => {
     read();
-    const frame = requestAnimationFrame(read); // the SDK fills them (from the address bar) once it has rendered
+    const frame = requestAnimationFrame(read);
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Enter' || !(event.target as HTMLElement)?.matches?.(INPUT)) return;
       event.preventDefault();
@@ -109,8 +95,6 @@ function PriceApply({ host, busy }: { host: HTMLElement; busy: boolean }) {
     };
   }, [host, read, apply]);
 
-  // The SDK fixes each widget's height (`s-filters-widget-content`) when it loads, before this button (or the message
-  // above it) is in the section, and clips what does not fit in it: have it measure again whenever that content changes.
   const wrong = check.problem !== null;
   useEffect(() => {
     inputs().forEach((input) => {
@@ -154,10 +138,6 @@ function PriceApply({ host, busy }: { host: HTMLElement; busy: boolean }) {
   );
 }
 
-/**
- * `<salla-filters>` with a labelled Apply button in its price section (see {@link PriceApply}). The other filter
- * widgets are the SDK's and apply as they always did; `busy` is the listing re-querying after a change.
- */
 export function FiltersPanel({
   id,
   filters,

@@ -14,7 +14,6 @@ import { hasPaymentContent } from '../../../lib/footerPayments';
 import { Newsletter } from './Newsletter';
 import { useTallahSettings } from './settings';
 
-/** Salla's tax badge (70x70), a platform asset shared by every store. */
 const TAX_ICON_URL =
   'https://cdn.salla.network/cdn-cgi/image/fit=scale-down,width=70,height=70,onerror=redirect,format=auto/images/tax.png?v=2.0.5';
 
@@ -24,7 +23,6 @@ const LOGO_SIZE: Record<string, string> = {
   large: 'w-[100px] md:w-[95px]',
 };
 
-/** The tax number, with the certificate (when there is one) opening full size in a modal. */
 function TaxNumber() {
   const { store } = useTwilight();
   const { t } = useTranslation();
@@ -33,7 +31,6 @@ function TaxNumber() {
   const certificate = store.settings?.tax?.certificate;
   if (!number) return null;
 
-  // As the Twig's modal: the tax number titles it, "Tax Number" labels the button.
   const label = t('common.elements.tax_number', 'Tax Number');
   return (
     <div className="tallah-footer__tax" data-testid="tallah-footer-tax">
@@ -53,21 +50,6 @@ function TaxNumber() {
   );
 }
 
-/**
- * TALLAH's footer (migrated from `components/footer/footer.twig`), used with
- * `header_layout` = `tallah`. Replaces the engine `Footer`, whose columns
- * layout can't be turned into this one with CSS alone.
- *
- * Band one, on the store's primary color: the footer menu, the contacts and the
- * store block (logo sized by `footer_logo_size`, description, social links),
- * then the newsletter signup when `newsletter_view` is on. Band two: payment
- * icons, the tax number and the app-store buttons. On phones the menu sits
- * beside the contacts and the store block comes first.
- *
- * The `footer:start` / `footer:end` hook slots stay for installed apps. The
- * Twig copyright line was commented out, so none is shown. Web components that
- * fill their own DOM once the SDK is ready render after hydration only.
- */
 export function TallahFooter() {
   const { store } = useTwilight();
   const { t } = useTranslation();
@@ -79,7 +61,6 @@ export function TallahFooter() {
   const pagesLinks = t('blocks.footer.pages_links', 'Pages');
   const hasPayments = hasPaymentContent(store.settings);
   const hasTax = Boolean(store.settings?.tax?.number);
-  // A store with no payment icons, tax number or app buttons gets no empty padded band.
   const showBottom = hasPayments || hasTax || hasApps;
 
   return (
@@ -110,7 +91,6 @@ export function TallahFooter() {
             {store.description && (
               <div
                 className="tallah-footer__description"
-                // Merchant-authored HTML, as the Twig theme's `store.description|raw`.
                 dangerouslySetInnerHTML={{ __html: store.description }}
               />
             )}

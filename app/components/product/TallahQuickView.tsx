@@ -11,18 +11,11 @@ import { AddToCartForm } from './AddToCartForm';
 
 export interface TallahQuickViewProps {
   productId: number | string;
-  /** Shown while the full product loads. */
   name: string;
   url: string;
   onClose: () => void;
 }
 
-/**
- * The card's quick-view window (the Twig theme's eye button / `eye-model.js`): the product's
- * images, name and price, its options, quantity and add-to-cart (the product page's own
- * `AddToCartForm`, so choices, validation and the cart request are the real ones), and a link to
- * the product page.
- */
 export function TallahQuickView({ productId, name, url, onClose }: TallahQuickViewProps) {
   const { t } = useTranslation();
   const dialog = useRef<HTMLDivElement>(null);

@@ -1,4 +1,4 @@
-/* First-screen CSS for the product route, inlined by __root.tsx; app.css's order, and app.css takes over once loaded. */
+
 
 @config './critical-product.tailwind.cjs';
 @tailwind base;
@@ -22,8 +22,6 @@
 @import './03-elements/radio';
 @import './03-elements/radio-images';
 
-/* `04-components/header` (the engine header's `.site-header*`, 40KB) is not here: TALLAH renders `TallahHeader`, so none of
-   it matches the first paint, and the full sheet still has it. */
 @import './04-components/tallah-header';
 @import './04-components/tallah-sidecart-first-screen';
 @import './04-components/social';
@@ -37,7 +35,6 @@
 
 @import './05-utilities/font-customization';
 
-/* Root basics mirrored from app.css (kept in sync). */
 [dir='rtl'] {
   --font-main: var(--font-ar);
 }

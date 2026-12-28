@@ -13,7 +13,6 @@ import {
 type ListedProduct = Product & PricedItem;
 
 export type EffectivePriceStatus =
-  /** Not a price sort. */
   | 'idle'
   /** Reading the first page. */
   | 'loading'
@@ -34,12 +33,10 @@ interface State {
 
 const EMPTY: Product[] = [];
 
-/** Pages already asked for, kept for a minute: switching a sort back, or two lists of one page, repeat nothing. */
 const CACHE_TTL_MS = 60_000;
 const CACHE_MAX = 60;
 const pageCache = new Map<string, { at: number; page: Promise<PricePage<ListedProduct>> }>();
 
-/** For tests: the cache outlives a render, so one test's pages must not answer the next one. */
 export function clearPriceListCache() {
   pageCache.clear();
 }
@@ -50,18 +47,11 @@ function cachedPage(cacheKey: string, load: () => Promise<PricePage<ListedProduc
   if (hit && now - hit.at < CACHE_TTL_MS) return hit.page;
   const page = load();
   pageCache.set(cacheKey, { at: now, page });
-  page.catch(() => pageCache.delete(cacheKey)); // a failure is not worth remembering
+  page.catch(() => pageCache.delete(cacheKey));
   while (pageCache.size > CACHE_MAX) pageCache.delete(pageCache.keys().next().value as string);
   return page;
 }
 
-/**
- * A price-sorted product list in the order of the prices the cards show (see `lib/effectivePriceList.ts`), read
- * page by page from the API for the same source and filters as the listing, whose own order it replaces once `status`
- * is `ready`. `approximate` is set when the order cannot be promised to match the prices shown (including when it
- * could not be built at all), and the page says so. `baseItems` is the listing's own first page: a product on sale
- * in it, while the sale order is empty, is a contradiction the merge sorts out rather than passes over.
- */
 export function useEffectivePriceList(
   config: PriceSortConfig | null,
   source: { type: string; value?: string | number | null },
@@ -115,7 +105,6 @@ export function useEffectivePriceList(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
-  /** `ItemsList`'s loader: the next page of the list (it rejects, and `ItemsList` shows its error, rather than guess). */
   const loadMore = useCallback(async () => {
     const list = listRef.current;
     if (!list) return { items: [], next: null };

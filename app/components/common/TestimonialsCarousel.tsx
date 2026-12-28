@@ -49,12 +49,6 @@ export interface TestimonialsCarouselProps {
   description?: string;
 }
 
-/**
- * Horizontal card scroller for customer reviews — ~3.x cards per view, a
- * drag-scrollable row, and a progress bar + prev/next controls below. Used by
- * the `custom-testimonials` home block ({@link CustomTestimonials}). Styling:
- * `04-components/home-blocks.scss` (`.s-testimonials` / `.testimonial-card`).
- */
 export function TestimonialsCarousel({ items, title, description }: TestimonialsCarouselProps) {
   const { t } = useTranslation();
   const scroller = useRef<HTMLDivElement>(null);
@@ -73,7 +67,6 @@ export function TestimonialsCarousel({ items, title, description }: Testimonials
   useEffect(() => {
     const el = scroller.current;
     if (!el) return;
-    // Measured after layout (and on every resize), so mounting doesn't force a synchronous reflow.
     if (typeof ResizeObserver === 'undefined') {
       sync();
       return;
@@ -83,7 +76,6 @@ export function TestimonialsCarousel({ items, title, description }: Testimonials
     return () => observer.disconnect();
   }, [sync, items]);
 
-  /** One card forward (`1`) or back (`-1`), whichever way the row reads. */
   const scrollByCard = (dir: 1 | -1) => {
     const el = scroller.current;
     if (!el) return;
@@ -110,9 +102,6 @@ export function TestimonialsCarousel({ items, title, description }: Testimonials
         {...drag}
       >
         {items.map((item, index) => (
-          // A static settings list whose items have no id: see
-          // .react-doctor/false-positives.md.
-          // react-doctor-disable-next-line react-doctor/no-array-index-as-key
           <TestimonialCard key={`${index}-${item.name ?? ''}`} item={item} index={index} />
         ))}
       </div>

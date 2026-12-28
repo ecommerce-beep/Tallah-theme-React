@@ -7,12 +7,6 @@ function read(): number {
   return Number.isFinite(value) ? value : 0;
 }
 
-/**
- * The Salla app's top inset (status bar / notch) in pixels, as the engine
- * writes it to `--app-safe-area-top` on `<html>` from `mobile::ui.safearea`.
- * 0 on the server, in a browser, and until the app reports it; follows later
- * reports, which the app can send at any time.
- */
 export function useAppSafeAreaTop(): number {
   const [top, setTop] = useState(0);
 

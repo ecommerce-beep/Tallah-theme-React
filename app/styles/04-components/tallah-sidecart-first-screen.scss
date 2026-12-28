@@ -1,16 +1,11 @@
-/*
-  The header's cart button and the side cart drawer as they first paint: closed. The drawer is in the page from the
-  server on, so without these rules (they were only in the full sheet, which arrives after the first paint) its whole
-  markup, with the coupon field, showed over the hero until the sheet was up. Imported by the critical home and product
-  CSS and by `tallah-sidecart.scss`, so the closed and the open drawer share one set of rules.
-*/
+
 .tallah-header__cart {
   @apply relative;
 }
 
 .tallah-header__cart-count {
   @apply absolute -top-2.5 flex h-5 w-5 select-none items-center justify-center rounded-full bg-red-500 text-xs;
-  right: 0.5rem; /* `right-2`, physical, as in header.twig */
+  right: 0.5rem; 
   color: var(--color-background);
 }
 

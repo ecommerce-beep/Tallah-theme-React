@@ -1,4 +1,3 @@
-// Wishlist Product entry
 .product-entry {
   @apply h-full transition-shadow duration-300 bg-white hover:shadow-default rounded justify-between flex relative;
 
@@ -29,7 +28,6 @@
   }
 }
 
-// share list
 .share-btns-list {
   @apply absolute z-10 overflow-hidden opacity-0 top-12 bg-white flex items-center flex-col shadow-huge rounded;
 
@@ -38,22 +36,16 @@
   }
 }
 
-// cart
 .cart-item {
   salla-conditional-fields > section {
     @apply px-0 pt-0 last:mb-0 last:pb-0;
   }
 }
 
-/* Product layout row (gallery + details, `#product-<id>`). When the breadcrumb
-   trail is missing — disabled in theme settings, or no trail for this product —
-   nothing sits between the header and the row, so add back the space the
-   `.breadcrumbs` nav (`w-full py-5`) would have taken. */
 .product-single .container:not(:has(> .breadcrumbs)) > [id^='product-'] {
   @apply md:pt-8;
 }
 
-// Digital Rating(SVG)---------------------------
 .s-product-card-content-pie-svg-base {
   transition: stroke-dashoffset 1s linear;
   stroke: #e8edf2;
@@ -86,7 +78,6 @@
     @apply w-auto;
   }
 
-  // Prevent layout shift from lazy-loaded images
   &-image {
     aspect-ratio: 1;
 
@@ -135,21 +126,8 @@
   }
 }
 
-/*
-  Product-card enhancements
-  - wishlist button is moved into the footer row (by app/components/product/ProductCard.tsx)
-  - add-to-cart is solid + pill-rounded
-  - content order becomes: subtitle, title, price
-*/
 .s-product-card {
-  /* `ProductCard.tsx` relocates the wishlist button into the footer, but only
-     from a mount effect — every vertical card briefly shows the engine's
-     default image-corner button first (a visible flash on every page with
-     product cards, since every current usage goes through that wrapper).
-     `.s-product-card-vertical` is the engine's own class, present in the
-     first paint, so hiding the image-overlay copy here (rather than from
-     the wrapper's effect) removes the flash instead of just timing it
-     differently. */
+  
   .s-product-card-vertical .s-product-card-image > .s-product-card-wishlist-btn {
     display: none;
   }
@@ -157,15 +135,13 @@
   .s-product-card-content-footer {
     @apply flex items-center gap-1.5;
 
-    /* the add-to-cart fills the row — the deferred loader wraps it in a bare
-       <div>, so target that (and the element itself, once hydrated). */
+    
     > div,
     > salla-add-product-button {
       @apply w-full flex-1 min-w-0;
     }
 
-    /* wishlist stays a fixed 36px circle, however the engine wraps it
-       (bare button on the grid card, `.s-button-wrap` on the list card) */
+    
     > .s-product-card-wishlist-btn,
     > .s-button-wrap {
       @apply w-9 flex-none;
@@ -188,9 +164,7 @@
       }
     }
 
-    /* list-card wishlist arrives wrapped in `.s-button-wrap` (a *direct* footer
-       child — the add-to-cart's own `.s-button-wrap` is nested, so `>` keeps
-       this off it) */
+    
     > .s-button-wrap .s-button-icon {
       @apply w-9 h-9 min-w-0 m-0 p-0 inline-flex items-center justify-center rounded-full border border-gray-200 bg-white;
 
@@ -199,8 +173,7 @@
       }
     }
 
-    /* solid, pill-rounded add-to-cart, matched to the wishlist button height
-       (the engine renders it as fill="outline") */
+    
     .s-button-btn {
       @apply h-9 bg-primary text-primary-reverse border-primary rounded-full;
 
@@ -214,14 +187,13 @@
     }
   }
 
-  /* subtitle → title → price */
+  
   .s-product-card-content-main {
     display: flex;
     flex-direction: column;
   }
 
   .s-product-card-content-subtitle {
-    // order: -1;
     @apply text-xs sm:text-sm mb-1;
   }
 
@@ -230,17 +202,6 @@
   }
 }
 
-/*
-  Product-card image ratio — square / landscape / portrait.
-  `ThemeLayout` puts `product-card-img--<ratio>` on `.app-inner` from the
-  `product_card_img_ratio` theme setting.
-
-  Uses the padding-bottom % technique (like theme Matjar) rather than the
-  `aspect-ratio` property: the image box height comes from `padding-bottom`, and
-  everything inside — the `<a>`, the engine `<Image>` wrapper (which carries its
-  own inline `aspect-ratio`), the `<picture>` and the `<img>` — is stretched
-  absolutely to fill it.
-*/
 [class*='product-card-img--'] .s-product-card-vertical .s-product-card-image {
   flex: 0 0 auto;
   position: relative;
@@ -283,16 +244,10 @@
   padding-bottom: 133.3333%;
 }
 
-/* Product page — tighten the title's bottom margin (engine renders it as mb-6) */
 .main-content > h1 {
   @apply mb-2.5;
 }
 
-/*
-  Product page data column — the SKU / remaining-quantity / availability rows are
-  rendered as padded, rounded white cards. Flatten them so they align with the
-  title / price above.
-*/
 .main-content > div.bg-white,
 .main-content > section.bg-white {
   padding: 0;
@@ -312,12 +267,6 @@ salla-gifting {
   @apply p-0;
 }
 
-/*
-  Product page data column — the engine wraps each block (options, weight,
-  attachments, price, quantity) in a padded, rounded `bg-white` card with its
-  own `mb`. Strip the padding / radius / margin off the children and let the
-  form control the vertical rhythm with a single `gap`.
-*/
 .product-form {
   @apply mt-6 flex flex-col gap-5;
 
@@ -333,14 +282,10 @@ salla-gifting {
   }
 }
 
-/* The option content is `overflow: auto` by default, which clips the border
-    (and rounded corners) of the option pills (country / digital-card / …) at
-    the container edge. Let them paint outside the box. */
 .s-product-options-option-content { 
   overflow: visible;
 }
 
-/* Promotion badge — pill on the image corner */
 .s-product-card-promotion-title {
   top: 0.75rem;
   inset-inline-start: 0.75rem;
@@ -351,10 +296,9 @@ salla-gifting {
   @apply bg-red-800 text-white text-[11px] font-semibold leading-none shadow-sm;
 }
 
-/* Add to cart sticky bar */
 @media (max-width: 640px) {
   .is-sticky-product-bar {
-    /* the original TALLAH reserves 7rem (`pb-28`) for the sticky add-to-cart bar */
+    
     &.product-single {
       @apply pb-28;
     }
@@ -398,28 +342,26 @@ salla-gifting {
       }
     }
 
-    /* Sold out with no "notify me" (`StickyProductBar`): nothing to buy, so the
-       bar is just the out-of-stock label — no stepper, no button. */
+    
     .sticky-product-bar--sold-out {
       > :not(.sticky-product-bar__quantity),
       .sticky-product-bar__quantity > :not(.out-of-stock) {
         display: none;
       }
 
-      /* The row is `center-between` for price + stepper; alone, the label sits in the middle. */
+      
       .sticky-product-bar__quantity {
         justify-content: center;
       }
     }
 
-    /* …and the page only clears that one row: nav (52 + 12) + 10 + the bar (12 + 28 + 12). */
+    
     &.product-single:has(.sticky-product-bar--sold-out) .app-inner {
       padding-bottom: calc(126px + var(--flow-safe-bottom));
     }
   }
 }
 
-// Tabs fix
 .s-tabs-header * {
   pointer-events: auto !important;
 }
@@ -443,7 +385,6 @@ salla-gifting {
   }
 }
 
-// 3d Image Viewer ------------------------------
 .model-viewer-wrapper {
   @apply relative mb-4 md:mb-0 w-full;
 }
@@ -451,9 +392,6 @@ salla-gifting {
 .switcher-3d-view {
   @apply absolute top-5 rtl:left-4 ltr:right-4;
 
-  // .has-calories-badge &{
-  //   @apply top-auto bottom-5;
-  // }
 }
 
 .model-viewer {
@@ -473,7 +411,6 @@ salla-gifting {
   @apply text-gray-600 border-white bg-white;
 }
 
-// product options file upload component
 .product-option-uploader {
   .s-file-upload-wrapper {
     min-height: 120px;
@@ -497,7 +434,6 @@ salla-gifting {
   }
 }
 
-// centered offer modal width fix
 @media (max-width: 640px) {
   .s-offer-modal-slider-centered .s-offer-modal-slider-item {
     max-width: 46% !important;
@@ -527,7 +463,6 @@ salla-gifting {
   }
 }
 
-// Minimal card
 .s-product-card-minimal .s-product-card-image {
   @apply rtl:rounded-r ltr:rounded-l;
 }
@@ -554,25 +489,8 @@ salla-gifting {
   @apply rtl:left-2.5 ltr:right-2.5 top-2.5;
 }
 
-/* =========================================================================
-   Product page — mobile. The image slider is the first thing on
-   the page (no breadcrumb, no top gap, edge-to-edge), with a floating bar
-   over it (back · wishlist + share). Dots replace the thumb strip — see
-   `04-components/slider.scss`.
-   ========================================================================= */
 @media (max-width: 767px) {
-  /* the gallery bleeds past the `.container`'s 10px padding to the screen
-     edges; everything else keeps the container inset.
-     `top: 0` cancels the `top-24` utility — it was inert while the column was
-     `position: static`, but now bites because `.sidebar` is `relative` (for
-     the overlay bar).
-
-     Keyed off `.sidebar` itself, not `.product-single` — that's a client-effect
-     body class (`ROUTE_CLASS_MAP`) that lands a tick after the real content's
-     first paint, so the column rendered contained-width first and only snapped
-     to edge-to-edge once the class caught up. `ProductGallery.tsx` (the only
-     thing that renders a `.sidebar`) is exclusively used on the product page,
-     so no route gate is needed here at all. */
+  
   .sidebar {
     top: -1px;
     margin-inline: -10px;
@@ -581,25 +499,21 @@ salla-gifting {
     padding-bottom: 0;
   }
 
-  /* Keyed off the product row, not `.product-single`: that body class lands after the
-     first paint, so the breadcrumb showed first and the page jumped up when it hid. */
+  
   .breadcrumbs:has(~ [id^='product-']) {
     display: none;
   }
 
-  /* `#product-<id>` has no top padding here (the `:not(:has(> .breadcrumbs))`
-     rule doesn't fire while the breadcrumb is only hidden), so the image
-     starts at y=0. */
+  
 
   .product-gallery {
-    /* flat image frame — no card border / radius at the screen edge */
+    
     .details-slider .s-slider-container {
       border: 0;
       border-radius: 0;
     }
 
-    /* the promo badge shares the inline-start edge with the floating bar's back
-       button — push it below the bar */
+    
     .details-slider .promotion-title {
       top: auto;
       bottom: 3rem;
@@ -607,24 +521,18 @@ salla-gifting {
       padding: 0.25rem 0.5rem !important;
     }
 
-    /* the loaded slider shows no dots here */
+    
     .s-skeleton-thumbs-centered {
       display: none;
     }
   }
 
-  /* share + wishlist relocate to the gallery bar. Keyed off the element
-     itself, not `.product-single` — same client-effect body-class lag as
-     `.sidebar` above, so it briefly showed before hiding on every load.
-     `ProductDetails.tsx` (the only thing that renders this) is exclusively
-     used on the product page. */
+  
   .product-details__title-actions {
     display: none;
   }
 
-  /* floating bar over the image — hidden until the client has mounted
-     (`useHydrated`, `ProductGallery.tsx`), then slides down into place
-     instead of popping in wherever hydration happens to land mid-paint. */
+  
   .product-gallery__bar {
     position: absolute;
     inset-inline: 0;
@@ -638,9 +546,7 @@ salla-gifting {
     visibility: hidden;
     opacity: 0;
     transform: translateY(-100%);
-    /* One-way reveal only (never hides again) — `visibility` just needs to
-       flip to `visible` the instant `.is-visible` lands so the transform /
-       opacity transition is what the eye actually sees animate. */
+    
     transition:
       transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
       opacity 0.35s ease;
@@ -656,12 +562,7 @@ salla-gifting {
     }
   }
 
-  /* Own reveal, independent of `.product-gallery__bar`'s — the back button
-     (its sibling) shows as soon as the bar does, but the wishlist/share
-     actions wait for the slider to actually finish loading (`sliderReady`,
-     the `onAfterInit` event, `ProductGallery.tsx`) rather than just React
-     having mounted, so they don't slide in while the images are still
-     stacking/loading underneath. */
+  
   .product-gallery__bar-actions {
     display: inline-flex;
     gap: 0.5rem;
@@ -688,8 +589,7 @@ salla-gifting {
   .product-gallery__bar-btn {
     @apply relative inline-flex h-10 w-10 items-center justify-center rounded text-gray-800;
     pointer-events: auto;
-    /* `!important` — the store's Twig CSS otherwise strips the background off
-       `<salla-social-share>` */
+    
     background-color: #fff !important;
     box-shadow:
       0 4px 14px rgb(0 0 0 / 5%),
@@ -699,8 +599,7 @@ salla-gifting {
       @apply h-5 w-5;
     }
 
-    /* The back button (the bar's own child, not one of `__bar-actions`) draws
-       `ArrowRightIcon`, which is "back" in Arabic; in LTR back points left. */
+    
     .product-gallery__bar > & svg {
       @apply ltr:-scale-x-100;
     }
@@ -709,9 +608,7 @@ salla-gifting {
       font-size: 1.15rem;
     }
 
-    /* `<salla-social-share>` renders `.s-social-share-wrapper` (its own
-       positioning context) around the trigger + the `.s-social-share-list`
-       dropdown — stretch it to the button so the list anchors to the button. */
+    
     .s-social-share-wrapper {
       @apply flex h-full w-full items-center justify-center bg-transparent;
     }
@@ -721,8 +618,7 @@ salla-gifting {
       @apply h-full w-full border-0 bg-transparent p-0 text-inherit justify-center items-center flex;
     }
 
-    /* drop the list straight below the button (engine pins it `left: 2.5px;
-       top: 3rem`, which floats it off to the side against the tiny wrapper) */
+    
     .s-social-share-list {
       inset-inline: 0 auto;
       inset-block-start: calc(100% + 0.4rem);
@@ -732,7 +628,6 @@ salla-gifting {
   }
 }
 
-// image zooming
 .magnify-wrapper {
   .img-magnifier-glass {
     @apply hidden sm:block;
@@ -740,7 +635,7 @@ salla-gifting {
     z-index: 3;
     border-radius: 50%;
     cursor: none;
-    /*Set the size of the magnifier glass:*/
+    
     width: 300px;
     height: 300px;
     opacity: 0;
@@ -763,7 +658,6 @@ salla-gifting {
   @apply p-0 pt-5 grow;
 }
 
-// Horizontal card
 .s-product-card-horizontal {
   .s-product-card-content {
     @apply mb-0;
@@ -784,14 +678,8 @@ salla-gifting {
   @apply text-gray-500;
 }
 
-/* Product details column — shrink the raw 30x32 star SVGs, tighten the row
-   (the engine gives each star `px-0.5` + a 0.5rem wrapper gap), and keep a
-   small gap before the "(N reviews)" text. The reviews section's own stars
-   are handled in `04-components/reviews.scss`. */
 .product-single .main-content salla-rating-stars {
-  /* the store's Twig customization CSS centres the rating row on mobile
-     (`.product-single salla-rating-stars { justify-content: center !important }`);
-     override it — the details column reads inline-start. */
+  
   @media (max-width: 767px) {
     justify-content: flex-start !important;
   }
@@ -815,11 +703,6 @@ salla-gifting {
   }
 }
 
-/* The store's Twig customization CSS makes the rating row `display: flex`
-   (block-level) on the product page, so the host stretches to the column width
-   and the stars / "(N reviews)" spread to opposite edges. Force it back to
-   `inline-flex` so it shrinks to its content and reads from the inline-start.
-   `#main-content` keeps this above the injected `!important` rules. */
 #main-content salla-rating-stars,
 #main-content salla-rating-stars .s-rating-stars-wrapper {
   @apply inline-flex w-auto justify-start #{!important};
@@ -839,7 +722,6 @@ salla-gifting {
   }
 }
 
-// filters
 @media (max-width: 1024px) {
   salla-filters {
     &,
@@ -849,12 +731,10 @@ salla-gifting {
   }
 }
 
-// bank offer corner badge
 #offer-corner-badge {
   @apply float-left absolute bg-red-600 text-white transform rtl:-rotate-45 ltr:rotate-45 px-12 py-1 h-auto w-auto border-0 m-0 z-1 rtl:top-3 ltr:top-5 rtl:-left-12 ltr:-right-14;
 }
 
-// cart options
 .cart-options {
   @apply bg-white border-dashed border border-gray-400 rounded;
   salla-product-options {
@@ -881,16 +761,10 @@ salla-gifting {
   }
 }
 
-/*
-  The quantity stepper pill lives in `04-components/quantity-stepper.scss` (shared
-  with the cart page). Product page only: cap the width so it sits compact next
-  to the price.
-*/
 .sticky-product-bar__quantity .s-quantity-input-container {
   @apply w-full max-w-[120px];
 }
 
-/* Product-page add-to-cart — pill-rounded, matching the product-card button */
 .sticky-product-bar__btn {
   .s-button-btn,
   .s-button-element {
@@ -898,24 +772,14 @@ salla-gifting {
   }
 }
 
-/* Buy-now button (`<salla-mini-checkout-widget>`, a shadow-DOM widget from the
-   CDN) — same pill as add-to-cart. The widget reads its radius from this custom
-   property (its own `:host` default is 0.375rem); a value set on the host element
-   from out here wins. */
 .s-add-product-button-main .s-add-product-button-mini-checkout {
   --salla-fast-checkout-button-border-radius: 9999px;
 }
 
-/* The deferred loader wraps `salla-add-product-button` in a bare <div> that
-   doesn't pick up the button's own `w-full`, so it collapses to the pill's
-   intrinsic width. Stretch that wrapper to the bar; the button inside already
-   fills it (`w-full`, or `flex-1` in the mobile sticky bar). */
 .sticky-product-bar > div:has(> .sticky-product-bar__btn) {
   @apply w-full;
 }
 
-/* At hydration the SDK wrappers swap their skeleton for the element, empty until the SDK renders
-   it: keep the loaded 40px meanwhile, and in the skeletons, so the bar never shrinks and regrows. */
 .sticky-product-bar {
   salla-quantity-input:not(.hydrated) {
     min-height: 40px;
@@ -934,12 +798,6 @@ salla-gifting {
   }
 }
 
-/* Price bump — a light pulse when the figure changes (quantity / option
-   updates). Retriggered from React by remounting the price wrapper with a
-   changing `key`; the `.price-bump` class is only added after the first change
-   (see `usePriceBump`), so it never fires on initial load. Only the payable
-   figure (`__now`) pulses — the sale price when on sale, otherwise the regular
-   price; the strike-through original is left still. */
 @keyframes price-bump {
   0% {
     transform: scale(1);
@@ -967,8 +825,6 @@ salla-gifting {
   }
 }
 
-/* The slider skeleton takes the loaded slider's square and bottom gap (`slider.scss`),
-   so nothing moves when the slider replaces it. */
 .product-gallery .s-skeleton-slider {
   @apply mb-2.5 md:mb-0;
 }
@@ -978,19 +834,16 @@ salla-gifting {
   aspect-ratio: 1 / 1;
 }
 
-/* A 3D model first: its slide is the model-viewer's 500px minimum, not a square. */
 .product-gallery--model .s-skeleton-slider-image {
   height: 500px !important;
   aspect-ratio: auto;
 }
 
-/* SallaRatingStars' server placeholder is a 100px card; the loaded stars are one 30px row. */
 .product-details__rating .s-skeleton-card {
   height: 30px;
   overflow: hidden;
 }
 
-/* ProductGallery's SSR copy of the first image, over the slider skeleton until Swiper is up. */
 .product-gallery__poster {
   position: absolute;
   inset-inline: 0;

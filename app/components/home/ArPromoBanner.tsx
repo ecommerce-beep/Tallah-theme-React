@@ -19,12 +19,6 @@ export interface ArPromoBannerProps {
   };
 }
 
-/**
- * `home.Ar-Promo-banner` — a text column (title, a quoted line, an upper-case link) beside
- * a tall image. Port of `Ar-Promo-banner.twig`: the text comes second in the markup but
- * `order-2`, so the image leads on `lg` rows. The Twig's `lg:max-w-1/3` is not a class its Tailwind
- * config defines, so the image is `38%` capped at `max-w-132` (33rem), and the row shrinks it.
- */
 export const ArPromoBanner = memo(function ArPromoBanner({ data }: ArPromoBannerProps) {
   const { locale } = useTranslation();
   const title = localizedSetting(data.block_title, locale).trim();

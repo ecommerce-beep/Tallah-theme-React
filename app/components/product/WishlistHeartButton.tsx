@@ -3,14 +3,9 @@ interface WishlistHeartButtonProps {
   className: string;
   ariaLabel: string;
   onClick: () => void;
-  /**
-   * The product page's heart as single.twig draws it: a filled and an empty SVG, one shown per state, instead of the
-   * icon font's single outline glyph. Cards and the cart keep the glyph.
-   */
   twigIcon?: boolean;
 }
 
-/** single.twig's two hearts, 640 × 640. */
 function TwigHearts() {
   return (
     <span className="relative">
@@ -24,7 +19,6 @@ function TwigHearts() {
   );
 }
 
-/** `SallaButton`'s icon markup, but keeping `data-id` like Twig's `<salla-button>`: wishlist apps find the heart by it. */
 export function WishlistHeartButton({
   productId,
   className,

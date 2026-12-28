@@ -5,23 +5,6 @@ import { product, type ProductsListSource } from '@salla.sa/twilight-theme-engin
 import { ProductCard } from '../product';
 import { SallaProductsList, ProductsListSkeleton } from '@salla.sa/twilight-components-react';
 
-/**
- * `featured-products` home block — a theme-owned custom component (declared in
- * `twilight.json` as `home.featured-products`), replacing the engine's native
- * `component-featured-products` feature. Each tab names its own source
- * (`items[].type` + category / tag / chosen products) and loads its products
- * lazily through `product.list`, so no server-side hydration is needed.
- *
- * Keeps the engine/Twig class names (`s-block__title`, `tabs`, `tabs-wrapper`,
- * `tabs__item`, `tab-trigger`) so `04-components/home-blocks.scss` styles it.
- * {@link featuredProductsConfig} supplies the wrapper `<section>` classes.
- *
- * Its three layouts are separate blocks: `featured-products` (tabs only),
- * `featured-products-special-offer` and `featured-products-special-product`.
- * The older combined block chose one through `show_method`, which saved blocks
- * may still carry, so `featured-products` keeps honoring it.
- */
-
 const TYPE_TO_SOURCE: Record<string, ProductsListSource> = {
   category: 'categories',
   most_sales: 'sales',
@@ -31,18 +14,15 @@ const TYPE_TO_SOURCE: Record<string, ProductsListSource> = {
   tag: 'tags',
 };
 
-/** The block's layouts; each is its own home block (see {@link FeaturedProductsSpecialOffer}). */
 export type FeaturedProductsShowMethod =
   | 'products_without_special_product'
   | 'special_offer_with_products'
   | 'products_with_special_product';
 
-/** A dropdown-list value as the backend may send it: scalar, `{value|key|id}`, or an array of those. */
 type PickerValue = string | number | { id?: unknown; value?: unknown; key?: unknown } | null | undefined;
 
 export interface FeaturedProductsSection {
   name?: string;
-  /** Legacy (pre-custom-component) payload: tab name and pre-hydrated stubs. */
   label?: string;
   title?: string;
   products?: Array<{ id?: unknown }>;
@@ -60,7 +40,6 @@ export interface FeaturedProductsData {
   is_slider?: boolean;
   position?: number;
   main_product_title?: string;
-  /** Legacy payload heading. */
   title?: string;
   main_product?: Product | { source_value?: PickerValue[] } | PickerValue | PickerValue[] | null;
   items?: FeaturedProductsSection[];
@@ -94,7 +73,6 @@ const toIds = (v: unknown): number[] => {
     .filter((id) => Number.isFinite(id) && id > 0);
 };
 
-/** Maps one merchant-configured tab to the `product.list` source it should load. */
 function resolveTab(section: FeaturedProductsSection): Pick<Tab, 'source' | 'sourceValue'> {
   if (Array.isArray(section.products)) {
     return { source: 'selected', sourceValue: toIds(section.products.map((p) => p?.id)) };
@@ -148,7 +126,6 @@ function TabTriggers({
   );
 }
 
-/** One tab's product grid, loaded lazily from the tab's configured source. */
 function TabProductGrid({
   source,
   sourceValue,
@@ -178,7 +155,6 @@ function TabProductGrid({
   );
 }
 
-/** Highlighted product: used as-is when hydrated, otherwise fetched by id. */
 function SpecialProduct({ value }: { value: FeaturedProductsData['main_product'] }) {
   const ids = isFullProduct(value) ? [] : toIds(value);
   const loader = useCallback(() => product.list({ source: 'selected', sourceValue: ids, perPage: 1 }), [ids.join(',')]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -204,7 +180,6 @@ export function FeaturedProducts({
   showMethod: fixedShowMethod,
 }: {
   data: FeaturedProductsData;
-  /** Set by the single-layout blocks; otherwise the layout comes from `data.show_method`. */
   showMethod?: FeaturedProductsShowMethod;
 }) {
   const { t } = useTranslation();
@@ -246,7 +221,6 @@ export function FeaturedProducts({
     mainTitle ||
     (showMethod === 'special_offer_with_products' ? data.main_product_title : '') ||
     data.title;
-  // 2×2 beside the special product; otherwise two full rows of five.
   const perTab = hasSpecial ? 4 : 10;
   const triggers = hasTabs && (
     <TabTriggers
@@ -260,7 +234,6 @@ export function FeaturedProducts({
   return (
     <>
       {hasSpecial ? (
-        // Title at the start, tabs at the end of the same row.
         (heading || triggers) && (
           <div className="featured-products__header">
             {heading && <h2 className="s-block__title text-lg font-semibold">{heading}</h2>}
@@ -303,10 +276,6 @@ export function FeaturedProducts({
   );
 }
 
-/**
- * `products_with_special_product`: every section side by side (no tab switching),
- * each under its own title with its featured product beside three list cards.
- */
 function SpecialProductColumns({
   sections,
   tabs,
@@ -354,11 +323,6 @@ function SpecialProductColumns({
   );
 }
 
-/**
- * A column with no featured product picked: its source's first product is
- * featured and the next three are listed beside it, laid out by the list's
- * own grid (`.featured-products__column-grid`).
- */
 function ColumnFromSource({
   source,
   sourceValue,
@@ -393,29 +357,19 @@ function ColumnFromSource({
   );
 }
 
-/** `featured-products-special-offer` home block: a discounted product and its title beside the tabs. */
 export function FeaturedProductsSpecialOffer({ data }: { data: FeaturedProductsData }) {
   return <FeaturedProducts data={data} showMethod="special_offer_with_products" />;
 }
 
-/** `featured-products-special-product` home block: sections side by side, each with its own featured product. */
 export function FeaturedProductsWithSpecialProduct({ data }: { data: FeaturedProductsData }) {
   return <FeaturedProducts data={data} showMethod="products_with_special_product" />;
 }
 
-/** True for the multi-section grid layout (`style3`). */
 const isGridStyle = (style: string) => style.includes('3') || style === 'grid';
 
-/** True for the full-bg tabbed-products layout (`style2`). */
 const isTabbedStyle = (style: string) =>
   style.includes('2') || style === 'tabs' || style === 'slider' || style === 'products';
 
-/**
- * Wrapper-`<section>` render config, registered via `registerHomeComponentConfig`
- * so it replaces the engine's `style1/2/3`-only className switch (the engine only
- * styles the literal `styleN` values). `tabs-initialized` keeps the tab CSS from
- * hiding non-first panels; the pill tab bar is styled off `s-block--featured-products`.
- */
 export const featuredProductsConfig = {
   height: '450px',
   id: (data: FeaturedProductsData) =>

@@ -1,5 +1,4 @@
 
-// Main Menu
 .main-menu > li > a[href*="offer"]{
   @apply text-red-800
 }
@@ -21,13 +20,7 @@
       &.root-level{
         @apply inline-block;
 
-        /* Was `pt-0 pb-8` -- all the vertical room sat below the text, so
-           `items-center` (the parent `> a` rule above) centered the link's
-           52px box instead of the text itself, reading as "pinned near the
-           top" against the row's other elements (logo, action icons).
-           Symmetric padding, matching `.s-menu-root-level > a`'s `py-2` in
-           header.scss (the newer SallaMenu class names this old selector
-           predates) keeps the text centered like everything else in the row. */
+        
         > a{
           @apply font-bold py-2;
         }
@@ -108,7 +101,6 @@
       }
     }
 
-    // More dropdown specific styles
     #more-menu-dropdown {
       @apply flex-shrink-0;
 
@@ -116,13 +108,11 @@
         @apply whitespace-nowrap;
       }
 
-      // Make the More dropdown scrollable if it becomes taller than the viewport
       > .sub-menu {
         max-height: 400px;
         overflow-y: auto;
       }
 
-      // Keep deeper levels visible inside the same column (no fly-out)
       > .sub-menu {
         .sub-menu {
           @apply static opacity-0 invisible transform-none shadow-none border-0 m-0 p-0 bg-transparent max-h-0 overflow-hidden transition-[max-height,opacity,visibility] duration-200 ease-in;
@@ -142,7 +132,6 @@
           }
         }
 
-        // Indent nested lists for readability
         .sub-menu > ul {
           @apply rtl:pr-4 ltr:pl-4;
         }
@@ -156,7 +145,6 @@
     border: none;
   }
 }
-// Mobile Slide Menu
 @media only screen and (max-width: 1024px) {
   .filters-opened{
     .close-filters{
@@ -170,7 +158,6 @@
   }
   .mobile-menu {
       @apply lg:hidden overflow-hidden;
-
 
     @media (max-width: 480px) {
       .btn--close-sm {

@@ -10,29 +10,16 @@ interface ImportantLinksSheetProps {
   onClose: () => void;
 }
 
-/**
- * Full-screen sheet for the footer menu ("important links") — opened from the
- * More sheet's own "Important links" row ({@link MobileAccountSheet}), as a
- * second sheet rather than a drill-in within the first.
- *
- * `<Footer inSheet>` skips its own footer menu (`FooterLinksMenu` returns
- * `null` for it), so this sheet owns the mobile footer links entirely — the
- * page footer keeps its own menu for desktop.
- * Styling: `04-components/mobile-account-sheet.scss`.
- */
 export function ImportantLinksSheet({ open, onClose }: ImportantLinksSheetProps) {
   const { t } = useTranslation();
 
   useCloseOnDesktop(open, onClose);
-  // Same staggered row entrance as HeaderNav's drawer gives its root links.
   const rowsIn = useStaggeredRows(
     open,
     '.important-links-sheet__menu',
     '.important-links-sheet__menu .s-menu-footer-item'
   );
 
-  // A link to the current page doesn't change the route, which is what
-  // closes the sheet otherwise -- same handler as MobileAccountSheet's own.
   const closeOnLink = (e: MouseEvent) => {
     if ((e.target as Element).closest('a[href]:not([target="_blank"])')) onClose();
   };

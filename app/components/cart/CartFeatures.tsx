@@ -8,10 +8,6 @@ export interface CartFeature {
   href: string;
 }
 
-/**
- * `cart_page_features` (a `collection`, at most 3) as `cart.twig` reads it: an optional image, a per-language
- * text and an optional link. Item fields arrive under the bare name or the collection-prefixed one.
- */
 export function readCartFeatures(raw: unknown, locale: string): CartFeature[] {
   if (!Array.isArray(raw)) return [];
   return raw
@@ -28,7 +24,6 @@ export function readCartFeatures(raw: unknown, locale: string): CartFeature[] {
     .slice(0, 3);
 }
 
-/** The merchant's store features under the order summary (`features_switch_cart` on, none set → nothing). */
 export function CartFeatures({ features }: { features: CartFeature[] }) {
   const { t } = useTranslation();
   if (features.length === 0) return null;

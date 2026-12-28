@@ -1,13 +1,9 @@
-/*
-  Cart page — TALLAH `cart.twig`: grey page, white item cards, white summary card.
-  Markup: app/components/cart/{CartPage,CartItem}.tsx
-*/
+
 .cart-page {
   @apply px-4 md:px-10 pb-10;
   background-color: #fafafa;
 
-  /* summary column is 419px in cart.twig (the engine's own box is w-96 = 384px): the aside owns the
-     width and the stickiness, the engine's box just fills it */
+  
   &__aside {
     @apply w-full;
   }
@@ -30,7 +26,7 @@
     }
   }
 
-  /* sticky_cart_button: phones pin the checkout button above the bottom bar (cart.twig fixes it to the screen) */
+  
   @media (max-width: 767px) {
     &--sticky-cta .cart-submit-wrap {
       position: fixed;
@@ -54,7 +50,6 @@
   }
 }
 
-/* cart_page_features: a 3-column strip under the summary (cart.twig `grid grid-cols-3 gap-4 mt-5`) */
 .cart-features {
   @apply mt-5 grid grid-cols-3 gap-4 p-0;
   list-style: none;
@@ -119,7 +114,7 @@
     }
   }
 
-  /* the customer's note for this line (entered on the product page) */
+  
   &__note {
     @apply text-sm leading-5 text-zinc-600;
     overflow-wrap: anywhere;
@@ -171,7 +166,7 @@
     }
   }
 
-  /* quantity · price · actions column */
+  
   &__controls {
     @apply flex flex-row-reverse md:flex-col-reverse gap-3 items-center justify-between md:justify-end md:items-end;
   }
@@ -237,12 +232,12 @@
     }
   }
 
-  /* spinner shown in place of the trash icon while the row is being removed */
+  
   &__delete-spinner {
     @apply inline-block h-5 w-5 animate-spin rounded-full border-2 border-gray-200 border-t-gray-500;
   }
 
-  /* wishlist heart: borderless 25px, red when added (cart.scss `.btn--wishlist`) */
+  
   .btn--wishlist {
     @apply border-0;
     width: 25px;
@@ -255,8 +250,7 @@
     }
   }
 
-  /* quantity stepper as TALLAH's global.scss: square box, 1px primary border, transparent buttons,
-     no filled circles; "−" on the left of the number in both directions */
+  
   .s-quantity-input .s-quantity-input-container {
     @apply h-10 justify-between gap-0 rounded-none bg-transparent p-0;
     width: 137px;
@@ -281,7 +275,7 @@
     color: var(--color-primary);
   }
 
-  /* per-item product options render inside the card — no wrapper chrome */
+  
   .s-product-options-wrapper {
     @apply p-0;
     background-color: transparent;
@@ -300,10 +294,6 @@
   }
 }
 
-/*
-  Sidebar cards (engine): the Order Summary box (`… transition-height`) stays the white shadow card of
-  cart.twig; the free-shipping box takes the primary tint, the gifting widget likewise.
-*/
 .cart-page #free-shipping,
 #cart-gifting {
   @apply rounded-md;
@@ -323,7 +313,7 @@
     min-height: 50px;
   }
 
-  /* square, medium-weight checkout button (cart.scss `#cart-submit`) */
+  
   #cart-submit button {
     @apply font-medium text-sm leading-5 tracking-wide text-center capitalize;
     border-radius: 0;
@@ -344,7 +334,6 @@ salla-list-tile.s-gifting-widget .s-list-tile-item-content::before{
   @apply max-w-[100%];
 }
 
-/* Free-shipping box as cart.twig: text only (no round icon / title), 4px square gold bar on a #E4E4E7 track */
 .cart-page #free-shipping {
   .rounded-icon,
   h4 {
@@ -367,12 +356,6 @@ salla-list-tile.s-gifting-widget .s-list-tile-item-content::before{
   }
 }
 
-/* Cart loading placeholder (`CartSkeleton`, styled by the Salla tailwind
-   theme): each item row is one line of image, details and a 216px actions
-   group (quantity, total, delete with 32px gaps). On a phone that is wider
-   than the screen, and the details can't shrink, so the row ran off the start
-   edge. Below `sm` the actions wrap onto their own line, as a real cart item
-   does, and the gaps tighten. */
 @media (max-width: 639px) {
   .s-skeleton-cart-item {
     @apply flex-wrap gap-y-4 p-4;
@@ -384,8 +367,7 @@ salla-list-tile.s-gifting-widget .s-list-tile-item-content::before{
 
   .s-skeleton-cart-item-actions {
     @apply w-full justify-between gap-4;
-    /* The row's `space-x-4` gives every item after the first an inline
-       margin; on its own line the actions start at the edge. */
+    
     margin-inline: 0 !important;
   }
 }

@@ -1,27 +1,5 @@
 import { FiltersSkeleton, Pulse, ProductsListSkeleton } from '@salla.sa/twilight-components-react';
 
-/**
- * `pendingComponent` for the product-listing / offers routes.
- *
- * Without one, TanStack Router blanks the whole route match on every
- * search-param-driven reload — a sort change, a page change, a filter apply —
- * since a route with no `pendingComponent` renders `null` while its loader
- * re-runs (`Match.js` → `renderPending`). That took `.s-catalog-toolbar` down
- * with it.
- *
- * Every element above the toolbar is built from the *exact* production
- * markup/classes, with a `Pulse` standing in only for the text/content, so
- * each one reserves the same box it does in the real page and nothing
- * shifts once the real content arrives:
- *  - the breadcrumb uses `.breadcrumbs` / `.s-breadcrumb-wrapper`
- *    (`04-components/breadcrumb.scss`) — a full-bleed tinted bar the vendor's
- *    generic `BreadcrumbSkeleton` doesn't match at all (wrong width, wrong
- *    padding, no background), which was the actual source of the jump;
- *  - the title uses `font-bold text-xl mb-4`, matching its line-height.
- * The toolbar itself is rendered plain — same classes as production, no
- * pulsing content inside — since `.s-catalog-toolbar`'s own `min-h-[3.25rem]`
- * already fixes its height.
- */
 export function ProductListSkeleton({ hideFilters = false }: { hideFilters?: boolean }) {
   return (
     <div className="tallah-list-container container px-2.5 mb-10">

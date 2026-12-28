@@ -26,7 +26,6 @@ function useDebounced(value: string, delay: number) {
   return debounced;
 }
 
-/** The suggestion's price: the sale price (old one struck through), else the plain one. */
 function ResultPrice({ item }: { item: Product }) {
   const { format } = useMoney();
   if (item.is_on_sale) {
@@ -49,17 +48,9 @@ function ResultPrice({ item }: { item: Product }) {
 interface SearchPanelProps {
   open: boolean;
   onClose: () => void;
-  /** The header owns it, to focus the field inside the click that opens the panel. */
   inputRef: RefObject<HTMLInputElement | null>;
 }
 
-/**
- * The header's search panel: it slides down from the bar, with a live-suggestions
- * field (`product.queries.list` with `source: 'search'`), the merchant's trending
- * keywords and popular-category images. The field is a combobox; arrow keys move
- * through the suggestions, Enter opens the highlighted one (never one nobody
- * picked), and Escape closes the suggestions first, then the panel.
- */
 export function SearchPanel({ open, onClose, inputRef }: SearchPanelProps) {
   const { t } = useTranslation();
   const { trending, popular } = useTallahSettings();
@@ -78,7 +69,6 @@ export function SearchPanel({ open, onClose, inputRef }: SearchPanelProps) {
   const showEmpty = Boolean(term) && !suggestionsHidden && !isFetching && data && results.length === 0;
   const expanded = results.length > 0;
 
-  // Reset on close. (Focus is moved by the header, inside the opening click.)
   useEffect(() => {
     if (open) return;
     setText('');
@@ -92,7 +82,6 @@ export function SearchPanel({ open, onClose, inputRef }: SearchPanelProps) {
     setSuggestionsHidden(false);
   };
 
-  // Enter and the search button share this: the typed text goes to the results page.
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const path = searchPath(text);
@@ -165,7 +154,6 @@ export function SearchPanel({ open, onClose, inputRef }: SearchPanelProps) {
                   id={listId}
                   role="listbox"
                   aria-label={t('blocks.header.search_label', 'Search')}
-                  // A click must not move focus out of the field; links still open normally.
                   onMouseDown={(event) => event.preventDefault()}
                 >
                   {results.map((item, index) => (

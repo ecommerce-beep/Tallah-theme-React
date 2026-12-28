@@ -1,10 +1,4 @@
-/*
- * TALLAH footer (`components/layout/tallah/TallahFooter.tsx`, `Newsletter.tsx`).
- * Migrated from the Twig theme's `footer.scss` in its default, light state
- * (`footer-is-light`): the whole footer sits on the store's primary color with
- * `--color-background` text. Both are theme tokens, set on `.app-inner` by
- * `ThemeLayout` from the `bg_color` setting and the engine's `--color-primary`.
- */
+
 
 .tallah-footer {
   @apply relative mt-8 sm:mt-16;
@@ -32,7 +26,7 @@
     @apply mb-3 text-base font-normal not-italic leading-6 tracking-normal;
   }
 
-  /* The Twig's footer tiles: a 50px white square with a 12px corner and the logo inset 4px. */
+  
   .s-payments-list-item {
     display: flex;
     align-items: center;
@@ -47,7 +41,7 @@
   .s-social-list {
     @apply justify-start;
 
-    /* The Twig centres at max-width 768px inclusive, so a 768px-wide screen is still centred. */
+    
     @media (max-width: 768px) {
       justify-content: center;
     }
@@ -76,15 +70,11 @@
   }
 }
 
-/* The Twig theme's `.container` (`02-generic/common.scss`): full width with side padding that grows by
-   breakpoint. It is global there; here it is scoped to this footer and header so the pages not yet
-   migrated keep the starter's container. */
 .tallah-footer .container,
 .tallah-header .container {
   @apply max-w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16;
 }
 
-/* Page ends on a full-bleed block: no gap above the footer (as the engine footer). */
 #main-content:has(> section[class*='full-bg']:last-of-type) + .tallah-footer {
   margin-top: 0;
 }
@@ -155,7 +145,7 @@
 .tallah-footer__bottom-inner {
   @apply grid grid-cols-1 items-center justify-items-center gap-3 bg-transparent py-4 text-center md:flex md:flex-row md:justify-between;
 
-  /* Visual order: apps, tax, payments (the same as the Twig footer). */
+  
   .tallah-footer__payments {
     @apply order-3;
   }
@@ -181,7 +171,6 @@
   }
 }
 
-/* --- newsletter --------------------------------------------------------- */
 .tallah-newsletter {
   @apply mb-8 flex flex-col-reverse justify-center gap-3 md:mb-0 md:flex-col md:items-start;
 }
@@ -200,7 +189,7 @@
 
   input {
     @apply h-[40px] w-full rounded-lg border-0 text-[clamp(0.75rem,0.7141rem+0.1609vw,0.875rem)] font-normal outline-none md:h-[52px] rtl:text-right ltr:text-left;
-    background: #fff; /* `bg-secondary` is not a color in the Twig theme's Tailwind config: the forms plugin's white applied */
+    background: #fff; 
     color: var(--color-primary);
 
     &::placeholder {

@@ -52,16 +52,11 @@ export const EnhancedSquareBanners = memo(function EnhancedSquareBanners({
 
   if (!banners.length) return null;
 
-  // 5 banners: hero mosaic — two stacked banners on each side, one tall
-  // banner spanning both rows in the center. Fewer banners keep the plain grid.
   if (banners.length === 5) {
     const ctaLabel = t('blocks.home.discover_now', 'Discover now');
     return (
       <div className="enhanced-square-banners-mosaic">
         {banners.map((banner, index) => (
-          // A static settings list whose items have no id: see
-          // .react-doctor/false-positives.md.
-          // react-doctor-disable-next-line react-doctor/no-array-index-as-key
           <MosaicBanner key={index} banner={banner} index={index} ctaLabel={ctaLabel} />
         ))}
       </div>

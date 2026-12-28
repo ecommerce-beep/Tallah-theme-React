@@ -2,7 +2,6 @@ import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { imageSetting, localizedSetting, safeHref } from '../../../lib/localizedSetting';
 
-/** The Theme Editor ids this theme's header and footer read (see `twilight.json`). */
 export interface TallahSettings {
   header_layout?: unknown;
   'header-background-color'?: string;
@@ -34,7 +33,6 @@ export interface TallahSettings {
   newsletter_url?: string;
 }
 
-/** A dropdown setting arrives as a string, or `[{ value }]`. */
 export function dropdownValue(raw: unknown): string {
   const first = Array.isArray(raw) ? raw[0] : raw;
   if (typeof first === 'string') return first;
@@ -50,7 +48,6 @@ export interface PopularCategory {
   link: string;
 }
 
-/** Collection items arrive keyed by the field id, bare or prefixed with the collection id. */
 function field(item: unknown, id: string, collection: string): unknown {
   const record = (item ?? {}) as Record<string, unknown>;
   return record[id] ?? record[`${collection}.${id}`];
@@ -87,13 +84,11 @@ export function useTallahSettings() {
     headerBg,
     headerText,
     hover,
-    // Same default as the Raed header: on unless the merchant switched it off.
     sticky: s.header_is_sticky !== false,
     advancedMenu: s['advanced-menu'] === true,
     secondaryLogo: s.add_another_logo && imageSetting(s.another_logo_img, locale) ? imageSetting(s.another_logo_img, locale) : '',
     trending,
     popular,
-    // The cart drawer needs both switches, as `cart_options.twig` checked.
     sideCart: s.enable_side_cart === true && (dropdownValue(s.cart_display_type) || 'side') === 'side',
     cartIcon: s.cart_icon_choose ? dropdownValue(s.cart_icon_type) || 'cart_1' : 'cart_1',
     footerLogoSize: dropdownValue(s.footer_logo_size) || 'medium',

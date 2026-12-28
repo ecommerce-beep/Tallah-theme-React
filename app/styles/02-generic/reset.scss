@@ -6,10 +6,6 @@ body {
   position: relative;
 }
 
-// p {
-//   font-size: 16px;
-// }
-
 html {
   width: 100%;
   height: 100%;
@@ -54,7 +50,6 @@ li {
   list-style: none;
 }
 
-
 h1 {
   @apply text-3xl;
 }
@@ -68,21 +63,6 @@ h3 {
   line-height: 38px;
 }
 
-// h4 {
-//   font-size: 22px;
-//   line-height: 32px;
-// }
-
-// h5 {
-//   font-size: 16px;
-//   line-height: 24px;
-// }
-
-// h6 {
-//   font-size: 14px;
-//   line-height: 26px;
-// }
-
 .f-color {
   color: #FF6767;
 }
@@ -92,15 +72,11 @@ h5.subtitle {
   font-weight: 400;
 }
 
-/* Salla web component hooks - hidden by default */
 salla-hook {
   all: unset;
   display: none;
 }
 
-// Keyboard focus indicator (TALLAH reset.scss). :focus-visible does not match mouse clicks, so only keyboard users see it.
-// The white gap (box-shadow) keeps the brand colored outline readable on dark backgrounds too.
-// :where() keeps this rule weak, so components with their own focus styles still win.
 :where(a, button, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;

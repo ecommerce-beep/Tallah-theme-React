@@ -35,7 +35,6 @@
   -webkit-animation-name: fadeInDown;
 }
 
-// toRightFromLeft
 @keyframes toRightFromLeft {
   49% {
     transform: translate(100%);
@@ -49,7 +48,6 @@
   }
 }
 
-// toRightFromLeft
 @keyframes toTopFromBottom {
   0% {
     opacity: 0;
@@ -69,7 +67,6 @@
     opacity: 0;
   }
 }
-
 
 @keyframes rubberBand {
   from {

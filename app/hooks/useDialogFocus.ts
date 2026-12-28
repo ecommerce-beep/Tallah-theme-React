@@ -10,18 +10,6 @@ const FOCUSABLE = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(',');
 
-/**
- * Modal-dialog focus management for a portalled overlay:
- *  - on `active`, remember the element that had focus, then move focus into
- *    `containerRef` (its first focusable descendant, or the container itself),
- *  - keep Tab / Shift+Tab wrapped inside the container while `active`,
- *  - when `active` goes false (or the component unmounts), return focus to the
- *    element that had it — i.e. the trigger that opened the dialog.
- *
- * Pass the *entered* (post-mount, painted) state as `active`, not the raw `open`
- * prop, so focus isn't grabbed a frame before the overlay is visible. The
- * container needs `tabIndex={-1}` for the fallback `container.focus()`.
- */
 export function useDialogFocus(containerRef: RefObject<HTMLElement | null>, active: boolean): void {
   useEffect(() => {
     const container = containerRef.current;
@@ -29,8 +17,6 @@ export function useDialogFocus(containerRef: RefObject<HTMLElement | null>, acti
 
     const restoreTo = document.activeElement as HTMLElement | null;
 
-    // `tabIndex >= 0` drops nominally-focusable controls that have been opted
-    // out with `tabindex="-1"` (e.g. the drawer's hidden "back" button).
     const focusable = () =>
       Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
         (el) => el.tabIndex >= 0

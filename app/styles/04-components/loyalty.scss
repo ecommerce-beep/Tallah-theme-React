@@ -16,11 +16,6 @@
   }
 }
 
-// Reward cards (<salla-reward-card>, light DOM). The component prints
-// "name: description" in one element that the Tailwind theme truncates to a
-// single line, and the details modal never shows that text, so long rewards
-// were unreadable. Let it wrap, and stretch the cards in a row to one height
-// so the action buttons stay aligned.
 .s-loyalty-program-rewards-container,
 .s-loyalty-program-rewards-container-cart {
   .swiper-slide {

@@ -13,7 +13,6 @@ body.fancybox-open{
   }
 }
 
-/* CSS specific to iOS devices */
 @supports (-webkit-touch-callout: none) {
   @media screen and (max-width: 767px) {
     .mobile #button {
@@ -79,7 +78,6 @@ iframe.tawk-widget {
   display: block;
   bottom: 20px;
 }
-
 
 .is-sticky-product-bar{ 
   &.product-single{

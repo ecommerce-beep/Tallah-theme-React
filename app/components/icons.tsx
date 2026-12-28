@@ -1,14 +1,5 @@
 import type { SVGProps } from 'react';
 
-/**
- * Line icons used across the theme chrome. Each is a plain function component
- * that spreads `props` onto the `<svg>`, so callers can pass `className`,
- * `width`/`height`, `aria-*`, `slot`, etc. Colour follows `currentColor`.
- *
- * Style: 24×24 viewBox, 1.5 stroke, round caps/joins, no fill — keep new
- * icons matching so the set stays visually consistent.
- */
-
 const base: SVGProps<SVGSVGElement> = {
   xmlns: 'http://www.w3.org/2000/svg',
   viewBox: '0 0 24 24',
@@ -350,7 +341,6 @@ export const CrownIcon = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-/** Two product columns: two tall cards side by side (the listing's grid view). */
 export const ViewGridIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...props}>
     <rect x="3.5" y="3.5" width="7" height="17" rx="1.5" {...stroke} />
@@ -358,7 +348,6 @@ export const ViewGridIcon = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-/** One product column: a single wide card (the listing's list view). */
 export const ViewListIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...props}>
     <rect x="3.5" y="3.5" width="17" height="17" rx="1.5" {...stroke} />

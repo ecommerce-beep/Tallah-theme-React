@@ -41,7 +41,6 @@ const ProductListPage = lazy(() =>
   import('./components/product/ProductListPage').then((m) => ({ default: m.ProductListPage }))
 );
 
-// Register theme-level hooks (AddProductToast, DigitalFilesSettings, etc.)
 registerThemeHooks();
 
 registry.register('product:list-page', ProductListPage);
@@ -54,63 +53,36 @@ registerHomeComponents({
   'custom-testimonials': CustomTestimonials,
   'main-links': MainLinks,
   'square-links': MainLinks,
-  // Replaces the engine Swiper with the theme's scroll carousel (home block +
-  // the product page's "similar products" `best-offers-<n>-slider`).
   'products-slider': ProductsSlider,
-  // Replaces the engine Swiper with the theme's scroll carousel — same
-  // progress bar + arrows as testimonials/products, cards instead of a thin
-  // full-width banner strip.
   'photos-slider': PhotosSlider,
   'photos-slider-with-text': PhotosSliderWithText,
-  // The renderer checks `home:featured-products:<view_style>` before the bare
-  // key (theme-engine `HomePageRenderer.getComponentByPath`), and
-  // `...DefaultHomeComponents` above still has the engine's own component
-  // registered under the three literal `styleN` variants — leaving those out
-  // here would mean only view_style-less / unrecognised blocks ever reach
-  // this component, and every `style1`/`style2`/`style3` block keeps
-  // rendering the broken engine variants this fork exists to replace.
   'featured-products': FeaturedProducts,
   'featured-products:style1': FeaturedProducts,
   'featured-products:style2': FeaturedProducts,
   'featured-products:style3': FeaturedProducts,
-  // The block's other two layouts, each its own block.
   'featured-products-special-offer': FeaturedProductsSpecialOffer,
   'featured-products-special-product': FeaturedProductsWithSpecialProduct,
-  // Fork of the engine block so its grid renders the theme's ProductCard wrapper.
   'fixed-products': FixedProducts,
   'slider-products-with-header': SliderProductsWithHeader,
   'enhanced-square-banners': EnhancedSquareBanners,
   blog: Blog,
-  // TALLAH custom blocks (`home.AR-*`): the registry key is the manifest `path` without `home.`.
   'AR-Hero-2': ArHero2,
   'AR-special-banner': ArSpecialBanner,
   'Ar-Promo-banner': ArPromoBanner,
   'AR-Products-banner': ArProductsBanner,
-  // PROTOTYPE (local experiment): the server-rendered slider. To go back, bind `ArHeroSection` here again.
   'AR-Hero-section': ArHeroSectionSsr,
   'AR-Custom-testimonials': ArCustomTestimonials,
   AR_our_products: ArOurProducts,
 });
 
-// Wrapper `<section>` classes for `featured-products` — the engine only styles
-// the literal `styleN` values; this covers the semantic `view_style`s too.
-// `custom-testimonials` gets `s-block--full-bg` so the gray band runs edge-to-edge.
 registerHomeComponentConfig({
-  // Lazy placements (below the first screens) hold the height they will have, per breakpoint: the `--ar-reserve-*`
-  // variables in tallah-home.scss, measured with each block loaded. One desktop height left the phone / tablet
-  // layouts (stacked, taller) to grow by 90-530px as they loaded, and the desktop promo and products rows 70px of blank.
   'AR-Hero-2': { height: 'var(--ar-reserve-hero2)' },
   'AR-special-banner': { height: 'var(--ar-reserve-special)' },
   'Ar-Promo-banner': { height: 'var(--ar-reserve-promo)' },
   'AR-Products-banner': { height: 'var(--ar-reserve-products-banner)' },
   'AR-Hero-section': { height: '90vh' },
-  // Measured with the cards loaded: 713px at 1440, 753 at 768, 733 at 390 (the quote wraps differently). At 36rem
-  // 137-177px of the page was added as the section loaded.
   'AR-Custom-testimonials': { height: '46rem' },
   AR_our_products: { height: '40rem' },
-  // The engine's own config for this block, restated (a theme config replaces it), plus a class on the "buy again"
-  // block: the engine's `ReorderProducts`, shown to signed-in customers, most of whom have no past order, so it ends
-  // up empty. `.s-block--reorder` (home-blocks.scss) keeps it from reserving 450px+ that is taken back after load.
   'products-slider': {
     height: '450px',
     placeholder: <ProductsSliderSkeleton />,
@@ -120,7 +92,6 @@ registerHomeComponentConfig({
   'featured-products': featuredProductsConfig,
   'featured-products-special-offer': featuredProductsConfig,
   'featured-products-special-product': featuredProductsConfig,
-  // Gray band edge to edge; the height is a card plus the heading and controls.
   blog: {
     className: 's-block s-block--blog s-block--full-bg',
     height: 'clamp(480px, 45vw, 660px)',
@@ -128,21 +99,15 @@ registerHomeComponentConfig({
   'custom-testimonials': {
     className: 's-block s-block--custom-testimonials s-block--full-bg',
   },
-  // Lazy placements (blocks 4+): reserve the loaded blocks' height and show the
-  // same SliderSkeleton the SSR path shows (sized in home-blocks.scss), not the
-  // engine's 400px/200px defaults with mismatched skeletons (CLS on scroll-in).
   'enhanced-slider': {
     height: 'calc(100vw / 2.4)', // the 12:5 slide ratio
     placeholder: <SliderSkeleton />,
-    // The boxed variant (`in_container`) is capped at the container width, so
-    // its skeleton must be too (home-blocks.scss) or the reservation oversizes.
     className: (data) =>
       `s-block s-block--enhanced-slider${data.in_container ? ' s-block--enhanced-slider-boxed' : ''}`,
   },
   'main-links': {
     height: '112px',
     placeholder: <SliderSkeleton />,
-    // Keeps the engine entry's merge classes; theme config replaces, not merges.
     className: (data) => {
       const mergeWithTop = data.merge_links_with_top_component;
       return [
@@ -159,8 +124,6 @@ registerHomeComponentConfig({
     height: '144px', // .slide--cat-entry h-36 cards (square-links keeps the card look)
     placeholder: <SliderSkeleton />,
   },
-  // Taller cards than the engine's thin full-width banner strip — reserve
-  // more skeleton height so the real content doesn't shift the page on load.
   'photos-slider': {
     height: 'clamp(210px, 32vw, 420px)',
     placeholder: <SliderSkeleton />,
@@ -175,21 +138,15 @@ registerHomeComponentConfig({
   },
 });
 
-// Singleton for client-side (preserves QueryClient cache across navigations)
-// SSR creates fresh instances per request via getRouter()
 let clientRouter: ReturnType<typeof createRouter> | null = null;
 
-// TanStack Start expects getRouter() for SSR compatibility
 export function getRouter() {
-  // On client: reuse existing router to preserve QueryClient cache
   if (typeof window !== 'undefined' && clientRouter) {
     return clientRouter;
   }
 
-  // On SSR or first client load: create new router
   const router = createRouter(routeTree);
 
-  // Cache for client-side
   if (typeof window !== 'undefined') {
     clientRouter = router;
   }
